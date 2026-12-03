@@ -5,17 +5,17 @@ const penalCauses = CAUSES_DATA.filter((c) => c.area === 'penal');
 const familiaCauses = CAUSES_DATA.filter((c) => c.area === 'familia');
 ---
 
-<section class="relative z-20 -mt-8 sm:-mt-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" aria-label="Triaje rápido de causas">
+<section class="relative z-20 -mt-8 sm:-mt-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" aria-label="Orientación inicial de casos">
   <div class="bg-crema text-charcoal border border-almendra shadow-subtle p-6 lg:p-8">
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
       
-      <!-- Encabezado del Triaje Rápido -->
+      <!-- Encabezado -->
       <div class="lg:w-1/4">
         <span class="block text-[11px] font-mono uppercase tracking-widest text-burdeo font-semibold mb-1">
-          TRIAJE PRELIMINAR
+          ORIENTACIÓN INICIAL
         </span>
         <h2 class="font-serif text-lg sm:text-xl text-burdeo-900 leading-tight">
-          Califique la viabilidad de su causa
+          ¿En qué situación se encuentra?
         </h2>
       </div>
 
@@ -25,22 +25,22 @@ const familiaCauses = CAUSES_DATA.filter((c) => c.area === 'familia');
         <!-- Selector 1: Área -->
         <div class="flex-1">
           <label for="quick-area" class="block text-xs font-medium text-charcoal/70 uppercase tracking-wider mb-1">
-            1. Área Jurídica
+            1. Área de consulta
           </label>
           <select 
             id="quick-area" 
             name="area" 
             class="w-full bg-crema-200/50 border border-almendra text-charcoal text-sm px-3.5 py-2.5 focus:border-burdeo focus:ring-1 focus:ring-burdeo cursor-pointer"
           >
-            <option value="penal">Derecho Penal (Investigaciones, Formalizaciones, Querellas)</option>
             <option value="familia">Derecho de Familia (Alimentos, Visitas, Cuidado, Divorcio)</option>
+            <option value="penal">Derecho Penal (Formalizaciones, Querellas, Detenciones)</option>
           </select>
         </div>
 
         <!-- Selector 2: Materia Específica -->
         <div class="flex-1">
           <label for="quick-materia" class="block text-xs font-medium text-charcoal/70 uppercase tracking-wider mb-1">
-            2. Materia o Situación
+            2. Situación o materia
           </label>
           <select 
             id="quick-materia" 
@@ -57,7 +57,7 @@ const familiaCauses = CAUSES_DATA.filter((c) => c.area === 'familia');
             type="submit" 
             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-burdeo text-crema text-xs font-bold uppercase tracking-widest hover:bg-burdeo-700 transition-colors border border-burdeo-900"
           >
-            <span>Evaluar Causa</span>
+            <span>Revisar mi caso</span>
             <svg class="w-4 h-4 text-almendra" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
@@ -72,9 +72,9 @@ const familiaCauses = CAUSES_DATA.filter((c) => c.area === 'familia');
     <div class="mt-4 pt-3 border-t border-almendra/30 flex flex-wrap items-center justify-between text-[11px] text-charcoal/70 gap-2">
       <div class="flex items-center gap-2">
         <span class="inline-block w-2 h-2 rounded-full bg-burdeo"></span>
-        <span>Atención directa por abogado habilitado por la Corte Suprema.</span>
+        <span>Atención directa por abogado habilitado por la Excelentísima Corte Suprema.</span>
       </div>
-      <span>Santiago · Viña del Mar · Cobertura presencial y telemática</span>
+      <span>Presencial en Santiago y Viña del Mar · Videollamada en todo Chile</span>
     </div>
   </div>
 </section>
@@ -91,7 +91,7 @@ const familiaCauses = CAUSES_DATA.filter((c) => c.area === 'familia');
     causes.forEach((c) => {
       const opt = document.createElement('option');
       opt.value = c.id;
-      opt.textContent = c.isUrgency ? `[URGENCIA] ${c.name}` : c.name;
+      opt.textContent = c.name;
       materiaSelect.appendChild(opt);
     });
   }

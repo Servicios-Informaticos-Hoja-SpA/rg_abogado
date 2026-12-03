@@ -10,12 +10,13 @@ export interface LegalCause {
   requirementSummary: string;
 }
 
-export const OFFICIAL_PHONE = '+56984249110';
-export const OFFICIAL_EMAIL = 'contacto@ricardoguzman.cl';
+export const OFFICIAL_PHONE = '+56998507506';
+export const OFFICIAL_PHONE_DISPLAY = '+56 9 9850 7506';
+export const OFFICIAL_EMAIL = 'abogadoguzmandiaz@gmail.com';
 export const OFFICIAL_DOMAIN = 'ricardoguzman.cl';
 
 export const COMMUNES = [
-  // Región Metropolitana (Principales)
+  // Región Metropolitana (Presencial o videollamada)
   'Santiago (Centro)',
   'Las Condes / Vitacura / Lo Barnechea',
   'Providencia / Ñuñoa',
@@ -25,16 +26,14 @@ export const COMMUNES = [
   'San Bernardo / Puente Alto',
   'Colina / Chicureo / Lampa',
   'Otra comuna de la Región Metropolitana',
-  // Región de Valparaíso (Principales)
+  // Región de Valparaíso (Presencial en Viña del Mar o videollamada)
   'Viña del Mar',
   'Valparaíso',
   'Concón',
   'Quilpué / Villa Alemana',
-  'Quillota / Calera',
-  'San Antonio',
   'Otra comuna de la Región de Valparaíso',
-  // Resto del país (Atención telemática)
-  'Otra región de Chile (Atención telemática)',
+  // Resto del país (Todo Chile por videollamada)
+  'Otra región de Chile (Atención por videollamada)',
 ];
 
 export const CAUSES_DATA: LegalCause[] = [
@@ -44,8 +43,8 @@ export const CAUSES_DATA: LegalCause[] = [
     name: 'Demanda de pensión de alimentos',
     area: 'familia',
     isDirect: false,
-    conditionDescription: 'Conforme al Art. 106 de la Ley 19.968, la demanda requiere obligatoriamente haber realizado una mediación previa que haya resultado frustrada. Sin el Acta de Mediación Frustrada oficial emitida por un centro autorizado, el tribunal no dará curso a la demanda.',
-    checkboxLabel: 'Dispongo del Acta de Mediación Frustrada o la estoy tramitando actualmente.',
+    conditionDescription: 'Conforme al Art. 106 de la Ley 19.968, la demanda requiere obligatoriamente haber realizado una mediación previa que haya resultado frustrada. Sin el Certificado de Mediación Frustrada oficial emitido por un centro autorizado, el tribunal no dará curso a la demanda.',
+    checkboxLabel: 'Dispongo del Certificado de Mediación Frustrada o lo estoy tramitando actualmente.',
     templateSubject: 'Demanda de pensión de alimentos',
     requirementSummary: 'Cuenta con mediación previa frustrada (Art. 106 Ley 19.968).',
   },
@@ -54,19 +53,19 @@ export const CAUSES_DATA: LegalCause[] = [
     name: 'Aumento, rebaja o cese de alimentos',
     area: 'familia',
     isDirect: false,
-    conditionDescription: 'Para demandar la modificación o cese de una pensión previamente fijada, se requiere: 1) Acta de mediación previa frustrada y 2) Copia de la sentencia judicial o acuerdo previo vigente que fijó la pensión.',
-    checkboxLabel: 'Cuento con la sentencia o acuerdo vigente y el acta de mediación frustrada.',
+    conditionDescription: 'Para demandar la modificación o cese de una pensión previamente fijada, se requiere: 1) Certificado de mediación previa frustrada y 2) Copia de la sentencia judicial o acuerdo previo vigente que fijó la pensión.',
+    checkboxLabel: 'Cuento con la sentencia o acuerdo vigente y el certificado de mediación frustrada.',
     templateSubject: 'Aumento, rebaja o cese de pensión de alimentos',
     requirementSummary: 'Dispone de mediación previa frustrada y resolución judicial/acuerdo vigente.',
   },
   {
-    id: 'cobro-alimentos-apremios',
-    name: 'Cobro de deuda de alimentos y apremios',
+    id: 'cumplimiento-alimentos',
+    name: 'Cobro de deudas de alimentos y apremios',
     area: 'familia',
     isDirect: true,
     conditionDescription: 'Para tramitar liquidaciones forzadas, retención de fondos o inscripción en el Registro Nacional de Deudores (Ley 21.389), es necesario contar con una pensión decretada o una liquidación practicada por el tribunal.',
     checkboxLabel: 'Cuento con pensión judicialmente decretada o liquidación practicada.',
-    templateSubject: 'Cobro de deuda de alimentos y apremios',
+    templateSubject: 'Cobro de deudas de alimentos y apremios',
     requirementSummary: 'Dispone de pensión judicialmente decretada o liquidación practicada.',
   },
   {
@@ -75,22 +74,22 @@ export const CAUSES_DATA: LegalCause[] = [
     area: 'familia',
     isDirect: false,
     conditionDescription: 'La ley exige someter la controversia sobre cuidado personal a un proceso de mediación previa obligatoria antes de interponer la demanda judicial.',
-    checkboxLabel: 'Dispongo de acta de mediación previa frustrada sobre cuidado personal.',
+    checkboxLabel: 'Dispongo de certificado de mediación previa frustrada sobre cuidado personal.',
     templateSubject: 'Cuidado personal',
-    requirementSummary: 'Dispone de acta de mediación previa frustrada.',
+    requirementSummary: 'Dispone de certificado de mediación previa frustrada.',
   },
   {
-    id: 'relacion-directa-regular',
+    id: 'relacion-directa',
     name: 'Relación directa y regular (Visitas)',
     area: 'familia',
     isDirect: false,
     conditionDescription: 'Tanto la fijación como la modificación del régimen comunicacional entre padres e hijos requiere acreditación de mediación previa frustrada.',
-    checkboxLabel: 'Dispongo de acta de mediación previa frustrada sobre régimen comunicacional.',
+    checkboxLabel: 'Dispongo de certificado de mediación previa frustrada sobre régimen comunicacional.',
     templateSubject: 'Relación directa y regular',
-    requirementSummary: 'Dispone de acta de mediación previa frustrada.',
+    requirementSummary: 'Dispone de certificado de mediación previa frustrada.',
   },
   {
-    id: 'divorcio-comun-acuerdo',
+    id: 'divorcio-mutuo',
     name: 'Divorcio de común acuerdo',
     area: 'familia',
     isDirect: true,
@@ -122,42 +121,42 @@ export const CAUSES_DATA: LegalCause[] = [
 
   // DERECHO PENAL
   {
-    id: 'defensa-formalizacion',
+    id: 'formalizacion',
     name: 'Defensa en investigación y formalización',
     area: 'penal',
     isDirect: false,
-    conditionDescription: 'Por estándar de diligencia procesal y preparación de la teoría del caso, asumimos audiencias con un mínimo de 3 días hábiles antes de su celebración, a fin de obtener la copia de la carpeta fiscal y coordinar los medios de prueba.',
+    conditionDescription: 'Por estándar de diligencia procesal y preparación de la defensa, asumimos audiencias con un mínimo de 3 días hábiles antes de su celebración, a fin de solicitar la copia de la carpeta fiscal y reunir antecedentes.',
     checkboxLabel: 'La audiencia está fijada con al menos 3 días hábiles de margen o la causa se encuentra en etapa de citación/investigación.',
     templateSubject: 'Defensa en investigación y formalización',
     requirementSummary: 'Cuenta con margen mínimo de 3 días hábiles antes de audiencia o causa en investigación.',
   },
   {
     id: 'control-detencion',
-    name: 'Control de detención (Urgencia procesal)',
+    name: 'Control de detención (Atención prioritaria)',
     area: 'penal',
     isDirect: false,
     isUrgency: true,
-    conditionDescription: 'El plazo legal para pasar a control de detención ante el Juzgado de Garantía es de máximo 24 horas. Se requiere comunicación inmediata telefónica o por mensajería prioritaria.',
-    checkboxLabel: 'Familiar o representado privado de libertad en las últimas 24 horas.',
-    templateSubject: 'URGENCIA PENAL: Control de detención',
-    requirementSummary: 'URGENCIA INMEDIATA · Control de detención en curso.',
+    conditionDescription: 'El control de detención ante el Juzgado de Garantía se realiza dentro de un plazo legal breve. Se requiere contacto prioritario indicando comisaría y tribunal.',
+    checkboxLabel: 'Familiar o representado detenido recientemente para audiencia de control.',
+    templateSubject: 'PRIORITARIO PENAL: Control de detención',
+    requirementSummary: 'ATENCIÓN PRIORITARIA · Control de detención en curso.',
   },
   {
     id: 'querella-victima',
     name: 'Querella penal por víctima',
     area: 'penal',
     isDirect: false,
-    conditionDescription: 'Para redactar e interponer una querella criminal (delitos patrimoniales, estafas, lesiones, apropiaciones indebidas), se requiere constancia de denuncia previa ante Fiscalía, Carabineros o PDI y antecedentes probatorios de respaldo.',
+    conditionDescription: 'Para redactar e interponer una querella criminal (delitos patrimoniales, estafas, lesiones, apropiaciones indebidas), se requiere denuncia previa ante Fiscalía, Carabineros o PDI y antecedentes probatorios de respaldo.',
     checkboxLabel: 'Cuento con la denuncia previa formulada y antecedentes documentales de los hechos.',
     templateSubject: 'Querella penal por víctima',
     requirementSummary: 'Denuncia previa formulada y antecedentes probatorios listos para estudio.',
   },
   {
-    id: 'delitos-transito',
+    id: 'ley-emilia',
     name: 'Delitos Ley 18.290 (Conducción en estado de ebriedad)',
     area: 'penal',
     isDirect: true,
-    conditionDescription: 'Asesoría técnica en suspensiones condicionales, discusión de alcoholemia/alcohotest y cautela de licencias de conducir ante Juzgados de Garantía.',
+    conditionDescription: 'Asesoría técnica en suspensiones condicionales, revisión de alcoholemia/alcohotest y resguardo de licencia de conducir ante Juzgados de Garantía.',
     checkboxLabel: 'Cuento con citación judicial o comprobante de procedimiento policial.',
     templateSubject: 'Ley 18.290 (Conducción en estado de ebriedad)',
     requirementSummary: 'Dispone de citación judicial o comprobante de procedimiento policial.',
@@ -167,10 +166,10 @@ export const CAUSES_DATA: LegalCause[] = [
     name: 'Recursos penales (Apelación, Nulidad, Amparo)',
     area: 'penal',
     isDirect: false,
-    conditionDescription: 'Los recursos penales están sometidos a plazos fatales perentorios (5 días para apelación, 10 días para nulidad). Se requiere copia íntegra de la resolución judicial a impugnar.',
+    conditionDescription: 'Los recursos penales están sometidos a plazos legales estrictos (5 días para apelación, 10 días para nulidad). Se requiere copia íntegra de la resolución judicial a impugnar.',
     checkboxLabel: 'La resolución judicial se encuentra dentro del plazo legal vigente y cuento con copia íntegra.',
     templateSubject: 'Recursos penales (Apelación / Nulidad / Amparo)',
-    requirementSummary: 'Resolución judicial dentro de plazo legal perentorio y copia disponible para análisis inmediato.',
+    requirementSummary: 'Resolución judicial dentro de plazo legal vigente y copia disponible para revisión.',
   },
 ];
 
@@ -191,15 +190,14 @@ export function buildWhatsAppLink(params: {
   const message = [
     `*CONSULTA PROFESIONAL · ${areaTitle}*`,
     `*Materia:* ${materiaName}`,
-    `*Cliente:* ${params.name.trim()}`,
+    `*Consultante:* ${params.name.trim()}`,
     `*Comuna:* ${params.commune} (${params.preference})`,
     `*Requisito / Estado:* ${requirementText}`,
     `*Resumen preliminar:* ${detailsClean}`,
     `---`,
-    `Estimado abogado Ricardo Guzmán, solicito formalmente evaluar la viabilidad de mi causa.`,
+    `Estimado abogado Ricardo Guzmán, solicito revisar los antecedentes de mi caso y coordinar una reunión.`,
   ].join('\n');
 
-  // Quitar el '+' para wa.me
   const cleanPhone = OFFICIAL_PHONE.replace(/[^0-9]/g, '');
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
 }
@@ -210,12 +208,47 @@ export function buildUrgencyWhatsAppLink(details?: {
   commune?: string;
 }): string {
   const lines = [
-    `*URGENCIA PENAL · CONTROL DE DETENCIÓN*`,
-    `Requiero asistencia jurídica inmediata para una persona privada de libertad.`,
+    `*ATENCIÓN PENAL PRIORITARIA · CONTROL DE DETENCIÓN*`,
+    `Solicito asistencia jurídica para una persona detenida que pasará a control de detención.`,
     details?.detaineeName ? `*Detenido(a):* ${details.detaineeName}` : `*Detenido(a):* A especificar`,
-    details?.place ? `*Lugar (Comisaría/Juzgado):* ${details.place}` : `*Lugar:* A coordinar`,
-    details?.commune ? `*Comuna:* ${details.commune}` : `*Comuna:* Santiago / Viña del Mar`,
+    details?.place ? `*Lugar (Comisaría/Juzgado):* ${details.place}` : `*Lugar (Comisaría/Juzgado):* A indicar`,
+    details?.commune ? `*Comuna:* ${details.commune}` : `*Comuna:* Santiago / Viña del Mar / A indicar`,
   ];
   const cleanPhone = OFFICIAL_PHONE.replace(/[^0-9]/g, '');
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+/**
+ * Construye enlace directo a WhatsApp con plantilla estructurada según área de origen.
+ */
+export function buildDirectAreaWhatsAppLink(area: 'familia' | 'penal' | 'general'): string {
+  const cleanPhone = OFFICIAL_PHONE.replace(/[^0-9]/g, '');
+
+  const templates: Record<'familia' | 'penal' | 'general', string[]> = {
+    familia: [
+      '*CONSULTA DIRECTA · DERECHO DE FAMILIA*',
+      'Hola abogado Ricardo Guzmán, revisé la información en su sitio web y necesito orientación en un caso de familia:',
+      '- *Nombre:* ',
+      '- *Comuna:* ',
+      '- *Materia (alimentos / visitas / tuición / divorcio):* ',
+      '- *¿Cuenta con mediación frustrada o cese de convivencia?:* ',
+    ],
+    penal: [
+      '*CONSULTA DIRECTA · DERECHO PENAL*',
+      'Hola abogado Ricardo Guzmán, revisé la información en su sitio web y necesito orientación en una causa penal:',
+      '- *Nombre:* ',
+      '- *Comuna:* ',
+      '- *Situación (citación / formalización / querella / otro):* ',
+      '- *Fecha próxima audiencia (si existe):* ',
+    ],
+    general: [
+      '*CONSULTA PROFESIONAL*',
+      'Hola abogado Ricardo Guzmán, le escribo desde su sitio web para realizar una consulta:',
+      '- *Nombre:* ',
+      '- *Comuna:* ',
+      '- *Área (Familia / Penal):* ',
+    ],
+  };
+
+  return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(templates[area].join('\n'))}`;
 }

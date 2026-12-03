@@ -1,13 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildDirectAreaWhatsAppLink } from '../data/causes';
 
-// Subgrupo A: Alimentos, Cuidado y Protección Familiar
+const directFamiliaWhatsAppUrl = buildDirectAreaWhatsAppLink('familia');
+
+// Hijos, alimentos y protección familiar
 const grupoProteccion = [
   {
     id: 'pension-alimentos',
     name: 'Demanda de pensión de alimentos',
     condition: 'Mediación previa frustrada (Art. 106 Ley 19.968)',
-    alcance: 'Demandas de fijación de alimentos mayores o menores, acreditando necesidades y capacidad económica real.',
+    alcance: 'Demandas de fijación de alimentos mayores o menores, acreditando las necesidades reales y la capacidad económica de las partes.',
   },
   {
     id: 'modificacion-alimentos',
@@ -17,31 +20,31 @@ const grupoProteccion = [
   },
   {
     id: 'cumplimiento-alimentos',
-    name: 'Cobro de deuda de alimentos y apremios',
+    name: 'Cobro de deudas de alimentos y apremios',
     condition: 'Liquidación practicada o pensión decretada',
-    alcance: 'Gestión de liquidaciones, retenciones judiciales, arraigo, suspensión de licencia y medidas de apremio.',
+    alcance: 'Gestión de liquidaciones, retenciones judiciales, arraigo, suspensión de licencia e inscripción en el Registro de Deudores.',
   },
   {
     id: 'cuidado-personal',
     name: 'Cuidado personal (Tuición)',
-    condition: 'Mediación previa',
+    condition: 'Mediación previa frustrada',
     alcance: 'Representación técnica en demandas de cuidado personal unilateral o compartido bajo el interés superior del niño.',
   },
   {
     id: 'relacion-directa',
     name: 'Relación directa y regular (Visitas)',
-    condition: 'Mediación previa',
+    condition: 'Mediación previa frustrada',
     alcance: 'Establecimiento, modificación o cumplimiento de regímenes comunicacionales claros y estables.',
   },
   {
     id: 'vif-familia',
     name: 'Violencia Intrafamiliar (VIF) ante Tribunal de Familia',
-    condition: 'Revisión personal previa',
+    condition: 'Revisión personal de antecedentes',
     alcance: 'Asistencia letrada en audiencias preparatorias y de juicio por actos de VIF de competencia de familia y medidas cautelares.',
   },
 ];
 
-// Subgrupo B: Divorcios y Término del Vínculo
+// Divorcios y término del matrimonio
 const grupoDivorcios = [
   {
     id: 'divorcio-mutuo',
@@ -52,17 +55,36 @@ const grupoDivorcios = [
   {
     id: 'divorcio-unilateral',
     name: 'Divorcio unilateral',
-    condition: '3 años de cese de convivencia',
+    condition: '3 años de cese de convivencia acreditable',
     alcance: 'Demanda de divorcio por cese efectivo de la convivencia, acreditando el cumplimiento de obligaciones alimenticias.',
+  },
+];
+
+const faqFamilia = [
+  {
+    question: '¿Qué pasa si no hubo acuerdo en la mediación o la otra parte no asistió?',
+    answer: 'El centro de mediación le entregará un Certificado de Mediación Frustrada. Con ese documento en mano ya queda habilitado legalmente para presentar la demanda de alimentos, cuidado personal o relación directa y regular ante el Tribunal de Familia.',
+  },
+  {
+    question: '¿Cuánto demora aproximadamente una demanda de alimentos o un divorcio?',
+    answer: 'Los plazos dependen de la carga de cada tribunal, si existe acuerdo entre las partes y de cuánto demore la notificación de la demanda. En la primera reunión revisamos el estado de sus antecedentes para entregarle una estimación realista de tiempos y etapas.',
+  },
+  {
+    question: '¿Qué documentos necesito reunir para la primera reunión?',
+    answer: 'Idealmente su Certificado de Mediación Frustrada (si aplica a su materia), certificados de nacimiento o matrimonio, sentencias o acuerdos previos si ya existe una causa anterior, y liquidaciones o comprobantes de gastos o ingresos relevantes.',
+  },
+  {
+    question: '¿La primera reunión tiene costo y cómo se coordina?',
+    answer: 'Primero revisa aquí en línea si su caso cumple los requisitos básicos para demandar. Luego, al enviarnos el resumen por WhatsApp, le confirmamos disponibilidad, modalidad (presencial en Santiago o Viña del Mar, o por videollamada) y las condiciones de la reunión de evaluación.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Derecho de Familia · Acuerdos y Litigación en Santiago y V Región | Ricardo Guzmán"
-  description="Asumo personalmente su representación en litigación familiar y acuerdos patrimoniales ante los Juzgados de Familia de Santiago, Viña del Mar y Valparaíso. Alimentos, tuición y divorcios."
+  title="Derecho de Familia · Acuerdos y Litigación | Ricardo Guzmán"
+  description="Asumo personalmente su representación en pensiones de alimentos, cobro de deudas de alimentos, cuidado personal y divorcios ante Tribunales de Familia. Atención presencial en Santiago y Viña del Mar, y por videollamada en todo Chile."
 >
-  <!-- ==================== 1. CABECERA ASIMÉTRICA CON ORIENTACIÓN DE ADMISIBILIDAD (65% / 35% SOBRE FONDO CREMA) ==================== -->
+  <!-- ==================== 1. CABECERA ASIMÉTRICA SOBRE FONDO CREMA ==================== -->
   <section class="relative bg-crema text-charcoal overflow-hidden border-b border-almendra/60">
     <!-- Retícula arquitectónica suave de fondo -->
     <div class="absolute inset-0 pointer-events-none">
@@ -80,7 +102,7 @@ const grupoDivorcios = [
           <div class="flex items-center gap-3">
             <span class="w-8 h-[1px] bg-burdeo"></span>
             <span class="text-xs font-mono tracking-widest text-burdeo uppercase font-semibold">
-              DERECHO DE FAMILIA · SANTIAGO Y REGIÓN DE VALPARAÍSO
+              DERECHO DE FAMILIA · SANTIAGO, VIÑA DEL MAR Y TODO CHILE
             </span>
           </div>
 
@@ -89,7 +111,7 @@ const grupoDivorcios = [
           </h1>
 
           <p class="text-sm sm:text-base lg:text-lg text-charcoal/85 leading-relaxed max-w-2xl font-light">
-            Asumo personalmente su representación en conflictos parentales, pensiones de alimentos y disolución del vínculo matrimonial. Analizo sus antecedentes documentales para proyectar soluciones serias y duraderas.
+            Cuando el conflicto involucra a sus hijos o su patrimonio, cada decisión importa. Asumo personalmente su representación en pensiones de alimentos, cuidado personal y divorcios para proyectar soluciones serias y duraderas.
           </p>
 
           <div class="pt-2">
@@ -97,25 +119,25 @@ const grupoDivorcios = [
               href="/evaluar?area=familia" 
               class="group inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-burdeo text-crema text-xs font-bold uppercase tracking-widest hover:bg-burdeo-800 transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0"
             >
-              <span>Evaluar causa de familia</span>
+              <span>Revisar mi caso de familia</span>
               <span class="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1">→</span>
             </a>
           </div>
         </div>
 
-        <!-- Columna Derecha: ~35% (lg:col-span-5) Recuadro Editorial de Mediación y Plazos -->
+        <!-- Columna Derecha: ~35% (lg:col-span-5) Recuadro Editorial de Orientación Previa -->
         <div class="lg:col-span-5">
           <div class="bg-crema-200/90 border border-almendra p-6 sm:p-7 space-y-4 relative shadow-sm">
             <span class="text-[11px] font-mono tracking-widest text-burdeo uppercase font-semibold block">
-              FASE PREVIA OBLIGATORIA
+              ANTES DE DEMANDAR
             </span>
 
             <h2 class="font-serif text-2xl text-burdeo-900 font-normal leading-snug">
-              Antes de demandar: Mediación y Plazos
+              Lo que necesita saber antes de demandar
             </h2>
 
             <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed font-light">
-              En Chile, materias como alimentos, cuidado personal y régimen de visitas exigen acreditar mediación previa frustrada (Art. 106 Ley 19.968) antes de ingresar una demanda. Si aún no cuenta con este certificado o necesita revisar sus plazos de divorcio, orientaré su primer paso en la evaluación.
+              En Chile, materias como alimentos, cuidado personal y régimen de visitas exigen acreditar mediación previa frustrada (Art. 106 Ley 19.968) antes de ingresar una demanda. Si aún no cuenta con este certificado o necesita revisar sus plazos de divorcio, orientaré su primer paso en línea.
             </p>
 
             <div class="pt-2">
@@ -134,7 +156,7 @@ const grupoDivorcios = [
     </div>
   </section>
 
-  <!-- ==================== 2. MATRIZ EDITORIAL DE MATERIAS FAMILIARES (SOBRE FONDO BURDEO) ==================== -->
+  <!-- ==================== 2. MATRIZ DE MATERIAS FAMILIARES (SOBRE FONDO BURDEO) ==================== -->
   <section class="py-20 lg:py-24 bg-burdeo-900 text-crema border-b border-almendra-light/30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       
@@ -142,31 +164,31 @@ const grupoDivorcios = [
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
         <div>
           <span class="text-xs font-mono uppercase tracking-widest text-almendra font-semibold block mb-2">
-            MATERIAS Y CRITERIOS DE ADMISIBILIDAD
+            ÁREAS DE DERECHO DE FAMILIA
           </span>
           <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl text-crema leading-tight">
             Causas que asumo en derecho de familia
           </h2>
         </div>
         <p class="text-xs sm:text-sm text-crema/75 max-w-md font-light">
-          Cada procedimiento exige acreditar requisitos previos específicos o plazos legales de cese de convivencia antes de iniciar acciones en tribunales.
+          Cada procedimiento exige revisar requisitos previos o plazos legales de separación antes de presentar la demanda ante el tribunal.
         </p>
       </div>
 
       <!-- Encabezado de columnas visible en pantallas grandes -->
       <div class="hidden lg:grid grid-cols-12 gap-6 pb-3 border-b-2 border-almendra text-[11px] font-mono tracking-widest text-almendra uppercase font-semibold">
-        <div class="col-span-4">Causa o Materia</div>
-        <div class="col-span-3">Condición de Atención</div>
-        <div class="col-span-3">Alcance de mi Representación</div>
-        <div class="col-span-2 text-right">Evaluación</div>
+        <div class="col-span-4">Situación o Materia</div>
+        <div class="col-span-3">Requisito previo</div>
+        <div class="col-span-3">Cómo lo abordo</div>
+        <div class="col-span-2 text-right">Revisión</div>
       </div>
 
-      <!-- ==================== SUBGRUPO A: ALIMENTOS, CUIDADO Y PROTECCIÓN FAMILIAR ==================== -->
+      <!-- ==================== BLOQUE A: HIJOS, ALIMENTOS Y PROTECCIÓN FAMILIAR ==================== -->
       <div class="mt-8 mb-4 pt-6 border-t border-almendra/40 lg:border-t-0">
         <div class="flex items-center gap-3 mb-6">
           <span class="w-4 h-[1px] bg-almendra"></span>
           <h3 class="font-mono text-xs uppercase tracking-widest text-almendra font-semibold">
-            Subgrupo A · Alimentos, Cuidado y Protección Familiar
+            Hijos, alimentos y protección familiar
           </h3>
         </div>
 
@@ -174,7 +196,6 @@ const grupoDivorcios = [
           {grupoProteccion.map((cause) => (
             <div class="py-7 lg:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start lg:items-center">
               
-              <!-- Columna 1: Nombre de la causa (4 columnas) -->
               <div class="lg:col-span-4 space-y-1">
                 <span class="lg:hidden text-[10px] font-mono uppercase tracking-wider text-almendra font-semibold block">
                   Materia Familiar
@@ -184,33 +205,30 @@ const grupoDivorcios = [
                 </h4>
               </div>
 
-              <!-- Columna 2: Condición de Atención con acento lateral sobrio -->
               <div class="lg:col-span-3">
                 <span class="lg:hidden text-[10px] font-mono uppercase tracking-wider text-almendra font-semibold block mb-1">
-                  Condición de Atención
+                  Requisito previo
                 </span>
                 <div class="px-3.5 py-2.5 text-xs leading-snug border-l-2 bg-burdeo-800/80 border-almendra text-crema/90 font-medium">
                   {cause.condition}
                 </div>
               </div>
 
-              <!-- Columna 3: Alcance de mi representación (3 columnas) -->
               <div class="lg:col-span-3">
                 <span class="lg:hidden text-[10px] font-mono uppercase tracking-wider text-almendra font-semibold block mb-1">
-                  Alcance
+                  Enfoque
                 </span>
                 <p class="text-xs sm:text-sm text-crema/80 leading-relaxed font-light">
                   {cause.alcance}
                 </p>
               </div>
 
-              <!-- Columna 4: Botón de Acción con animación hover fluida -->
               <div class="lg:col-span-2 lg:text-right pt-2 lg:pt-0">
                 <a 
                   href={`/evaluar?area=familia&materia=${cause.id}`}
                   class="group inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-crema text-burdeo-900 hover:bg-almendra text-xs font-mono font-medium uppercase tracking-wider transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 w-full lg:w-auto text-center"
                 >
-                  <span>Evaluar</span>
+                  <span>Revisar</span>
                   <span class="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1.5">→</span>
                 </a>
               </div>
@@ -220,12 +238,12 @@ const grupoDivorcios = [
         </div>
       </div>
 
-      <!-- ==================== SUBGRUPO B: DIVORCIOS Y TÉRMINO DEL VÍNCULO ==================== -->
+      <!-- ==================== BLOQUE B: DIVORCIOS Y TÉRMINO DEL MATRIMONIO ==================== -->
       <div class="mt-16 pt-8">
         <div class="flex items-center gap-3 mb-6">
           <span class="w-4 h-[1px] bg-almendra"></span>
           <h3 class="font-mono text-xs uppercase tracking-widest text-almendra font-semibold">
-            Subgrupo B · Divorcios y Término del Vínculo
+            Divorcios y término del matrimonio
           </h3>
         </div>
 
@@ -233,7 +251,6 @@ const grupoDivorcios = [
           {grupoDivorcios.map((cause) => (
             <div class="py-7 lg:py-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start lg:items-center">
               
-              <!-- Columna 1: Nombre de la causa (4 columnas) -->
               <div class="lg:col-span-4 space-y-1">
                 <span class="lg:hidden text-[10px] font-mono uppercase tracking-wider text-almendra font-semibold block">
                   Materia Divorcio
@@ -243,33 +260,30 @@ const grupoDivorcios = [
                 </h4>
               </div>
 
-              <!-- Columna 2: Condición de Atención con acento lateral sobrio -->
               <div class="lg:col-span-3">
                 <span class="lg:hidden text-[10px] font-mono uppercase tracking-wider text-almendra font-semibold block mb-1">
-                  Condición de Atención
+                  Requisito previo
                 </span>
                 <div class="px-3.5 py-2.5 text-xs leading-snug border-l-2 bg-burdeo-800/80 border-almendra text-crema/90 font-medium">
                   {cause.condition}
                 </div>
               </div>
 
-              <!-- Columna 3: Alcance de mi representación (3 columnas) -->
               <div class="lg:col-span-3">
                 <span class="lg:hidden text-[10px] font-mono uppercase tracking-wider text-almendra font-semibold block mb-1">
-                  Alcance
+                  Enfoque
                 </span>
                 <p class="text-xs sm:text-sm text-crema/80 leading-relaxed font-light">
                   {cause.alcance}
                 </p>
               </div>
 
-              <!-- Columna 4: Botón de Acción con animación hover fluida -->
               <div class="lg:col-span-2 lg:text-right pt-2 lg:pt-0">
                 <a 
                   href={`/evaluar?area=familia&materia=${cause.id}`}
                   class="group inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-crema text-burdeo-900 hover:bg-almendra text-xs font-mono font-medium uppercase tracking-wider transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 w-full lg:w-auto text-center"
                 >
-                  <span>Evaluar</span>
+                  <span>Revisar</span>
                   <span class="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1.5">→</span>
                 </a>
               </div>
@@ -282,13 +296,99 @@ const grupoDivorcios = [
     </div>
   </section>
 
-  <!-- ==================== 3. FRANJA DE MODALIDAD Y COBERTURA ==================== -->
-  <section class="py-16 sm:py-20 bg-crema text-charcoal border-t border-almendra/60">
+  <!-- ==================== 3. CÓMO ES LA PRIMERA REUNIÓN (3 PASOS) ==================== -->
+  <section class="py-16 sm:py-20 bg-crema-100 text-charcoal border-b border-almendra/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-burdeo font-semibold block mb-2">
+          CÓMO TRABAJAMOS
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl text-burdeo-900 leading-tight">
+          ¿Qué ocurre después de revisar su caso?
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div class="bg-crema border border-almendra/70 p-6 sm:p-7 space-y-3">
+          <span class="inline-block font-mono text-xs text-burdeo font-semibold tracking-widest">PASO 01</span>
+          <h3 class="font-serif text-xl text-burdeo-900">Verificación en línea</h3>
+          <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed font-light">
+            Responde unas preguntas breves para confirmar si cuenta con la mediación frustrada o los plazos legales necesarios para demandar.
+          </p>
+        </div>
+
+        <div class="bg-crema border border-almendra/70 p-6 sm:p-7 space-y-3">
+          <span class="inline-block font-mono text-xs text-burdeo font-semibold tracking-widest">PASO 02</span>
+          <h3 class="font-serif text-xl text-burdeo-900">Contacto por WhatsApp</h3>
+          <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed font-light">
+            Recibo el resumen ordenado de su situación para revisar sus antecedentes iniciales e informarle la disponibilidad y condiciones de atención.
+          </p>
+        </div>
+
+        <div class="bg-crema border border-almendra/70 p-6 sm:p-7 space-y-3">
+          <span class="inline-block font-mono text-xs text-burdeo font-semibold tracking-widest">PASO 03</span>
+          <h3 class="font-serif text-xl text-burdeo-900">Reunión presencial u online</h3>
+          <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed font-light">
+            Revisamos sus documentos en detalle (en Santiago, Viña del Mar o por videollamada), definimos la estrategia jurídica y trazamos los próximos pasos concretos.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. PREGUNTAS FRECUENTES DE FAMILIA ==================== -->
+  <section class="py-16 sm:py-20 bg-crema text-charcoal border-b border-almendra/60">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-burdeo font-semibold block mb-2">
+          DUDAS HABITUALES
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl text-burdeo-900 leading-tight">
+          Preguntas frecuentes sobre causas de familia
+        </h2>
+      </div>
+
+      <div class="border-t border-b border-almendra divide-y divide-almendra/60">
+        {faqFamilia.map((item) => (
+          <details class="group py-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-serif text-lg sm:text-xl text-burdeo-900">
+              <span>{item.question}</span>
+              <span class="font-mono text-burdeo text-sm transition-transform duration-200 group-open:rotate-45 flex-shrink-0">+</span>
+            </summary>
+            <p class="mt-3 text-xs sm:text-sm text-charcoal/80 leading-relaxed font-light pr-6">
+              {item.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a
+          href="/evaluar?area=familia"
+          class="group inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-burdeo text-crema text-xs font-bold uppercase tracking-widest hover:bg-burdeo-800 transition-all duration-300 w-full sm:w-auto"
+        >
+          <span>Revisar mi caso ahora</span>
+          <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+        </a>
+        <a
+          href={directFamiliaWhatsAppUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-burdeo/50 hover:border-burdeo text-burdeo hover:bg-crema-200/70 text-xs font-mono font-medium uppercase tracking-wider transition-all duration-300 w-full sm:w-auto"
+        >
+          <span>Consultar directo por WhatsApp</span>
+          <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. FRANJA DE MODALIDAD Y COBERTURA ==================== -->
+  <section class="py-16 sm:py-20 bg-crema-100 text-charcoal">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-almendra/60">
         
-        <!-- Columna 1: Salidas Colaborativas y Juicio -->
         <div class="py-6 md:py-0 md:px-8 first:pl-0 space-y-3">
           <span class="text-[11px] font-mono tracking-widest text-burdeo uppercase font-semibold block">
             ESTRATEGIA PROCESAL
@@ -301,20 +401,18 @@ const grupoDivorcios = [
           </p>
         </div>
 
-        <!-- Columna 2: Tramitación Digital y Presencial -->
         <div class="py-6 md:py-0 md:px-8 space-y-3">
           <span class="text-[11px] font-mono tracking-widest text-burdeo uppercase font-semibold block">
-            COBERTURA OPERATIVA
+            COBERTURA DE ATENCIÓN
           </span>
           <h3 class="font-serif text-xl text-burdeo-900 leading-snug">
-            Tramitación Digital y Presencial
+            Santiago, Viña del Mar y Todo Chile
           </h3>
           <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed font-light">
-            Gestión permanente ante Tribunales de Familia de Santiago, Viña del Mar y Valparaíso, más audiencias telemáticas.
+            Atención presencial en Santiago y Viña del Mar, y mediante videollamada para todo Chile, aprovechando la tramitación digital.
           </p>
         </div>
 
-        <!-- Columna 3: Reserva y Trato Directo -->
         <div class="py-6 md:py-0 md:px-8 last:pr-0 space-y-3">
           <span class="text-[11px] font-mono tracking-widest text-burdeo uppercase font-semibold block">
             CONFIDENCIALIDAD

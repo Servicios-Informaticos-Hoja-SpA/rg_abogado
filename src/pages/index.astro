@@ -2,63 +2,64 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TriageBar from '../components/TriageBar.astro';
 import UrgencyBanner from '../components/UrgencyBanner.astro';
+import { OFFICIAL_EMAIL } from '../data/causes';
 ---
 
 <BaseLayout
-  title="Ricardo Guzmán · Abogado Litigante | Santiago y Viña del Mar"
-  description="Defensa penal técnica y litigación estratégica en derecho de familia. Atención presencial en Santiago y Viña del Mar, y telemática en todo Chile. Rigor procesal, dedicación estricta y trato directo."
+  title="Ricardo Guzmán · Abogado | Derecho de Familia y Penal"
+  description="Representación judicial en Derecho de Familia y Defensa Penal. Atención presencial en Santiago y Viña del Mar, y por videollamada en todo Chile."
 >
   <!-- ==================== HERO SECTION EDITORIAL ==================== -->
   <section class="relative bg-burdeo-900 text-crema overflow-hidden border-b border-almendra-light/30">
     
-    <!-- Efectos y texturas de fondo para dar profundidad y evitar que sea plano -->
+    <!-- Texturas arquitectónicas de fondo -->
     <div class="absolute inset-0 pointer-events-none">
-      <!-- Resplandor cálido sutil detrás de la figura de Ricardo (a la izquierda) -->
-      <div class="absolute left-0 top-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-radial from-burdeo-700/40 via-burdeo-800/20 to-transparent blur-3xl"></div>
-      
-      <!-- Retícula arquitectónica con filetes finos de 1px a muy baja opacidad -->
+      <div class="absolute left-0 top-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-radial from-burdeo-700/35 via-burdeo-800/15 to-transparent blur-3xl"></div>
       <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(226,206,183,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(226,206,183,0.04)_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 xl:gap-12 items-end pt-4 sm:pt-6 lg:pt-10 pb-14 sm:pb-16 lg:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-12 pb-20 sm:pt-16 sm:pb-24 lg:py-24">
         
-        <!-- Columna 1: Retrato de Ricardo (arriba en móvil, a la izquierda en desktop) -->
-        <div class="lg:col-span-5 flex justify-center lg:justify-start items-end self-end order-1 pt-4 lg:pt-0 relative">
-          <!-- Marca de agua vectorial centrada exactamente detrás de Ricardo en móvil y acompañando su silueta en desktop -->
-          <div class="absolute left-1/2 -translate-x-1/2 lg:left-1/4 bottom-0 sm:bottom-2 lg:bottom-2 pointer-events-none opacity-[0.045] w-[240px] sm:w-[300px] lg:w-[380px] h-[240px] sm:h-[300px] lg:h-[380px]">
-            <img src="/images/logo-rg-claro.svg" alt="" class="w-full h-full object-contain" />
+        <!-- Columna 1: Emblema Institucional RG (solo logo oficial) -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-center items-center order-1">
+          <div class="relative w-48 h-48 sm:w-64 sm:h-64 lg:w-80 lg:h-80 flex items-center justify-center border border-almendra/30 bg-burdeo-950/50 p-10 sm:p-14 shadow-2xl">
+            <div class="absolute inset-3 border border-almendra/15 pointer-events-none"></div>
+            <img 
+              src="/images/logo-rg-claro.svg" 
+              alt="Monograma Ricardo Guzmán · Abogado" 
+              class="w-full h-full object-contain drop-shadow-lg"
+              loading="eager"
+            />
           </div>
-
-          <img 
-            id="hero-portrait-img"
-            src="/images/ricardo_guzman_sin_fondo.png" 
-            alt="Ricardo Guzmán · Abogado Litigante" 
-            class="w-auto max-h-[240px] sm:max-h-[300px] lg:max-h-[380px] xl:max-h-[400px] object-contain drop-shadow-2xl transition-transform duration-500 hover:scale-[1.01] portrait-blend block relative"
-            loading="eager"
-          />
         </div>
 
-        <!-- Columna 2: Tipografía y Propuesta de Valor (debajo en móvil, a la derecha en desktop) -->
-        <div class="lg:col-span-7 flex flex-col justify-end space-y-5 sm:space-y-6 order-2 self-end">
-          
-          <!-- Titular Principal H1 -->
-          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] text-crema leading-[1.18] font-normal">
-            Defensa penal técnica y litigación estratégica en derecho de familia.
+        <!-- Columna 2: Tipografía y Propuesta de Valor Equilibrada -->
+        <div class="lg:col-span-7 flex flex-col justify-center space-y-5 sm:space-y-6 order-2">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-[1px] bg-almendra/70"></span>
+            <span class="text-xs font-mono tracking-widest text-almendra uppercase font-semibold">
+              RICARDO GUZMÁN DÍAZ · ABOGADO
+            </span>
+          </div>
+
+          <!-- Titular Principal H1 equilibrado -->
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] xl:text-[46px] text-crema leading-[1.16] font-normal">
+            Representación en Derecho de Familia y Defensa Penal.
           </h1>
 
-          <!-- Párrafo Descriptivo (Overview directo y en primera persona) -->
+          <!-- Párrafo Descriptivo (en 1ª persona) -->
           <p class="text-sm sm:text-base lg:text-[17px] text-crema/90 leading-relaxed max-w-xl font-light">
-            Asumo personalmente su representación ante los tribunales de Santiago y la Región de Valparaíso. Sin intermediarios, con análisis riguroso de antecedentes y evaluación preliminar de viabilidad.
+            Asumo personalmente su causa con atención presencial en Santiago y Viña del Mar, y mediante videollamada en todo Chile. Estudio sus antecedentes con rigor y le explico con claridad sus opciones reales antes de iniciar cualquier gestión.
           </p>
 
           <!-- Acciones Principales -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
             <a 
               href="/evaluar" 
               class="inline-flex items-center justify-center px-8 py-3.5 bg-crema text-burdeo-900 text-xs font-bold uppercase tracking-widest hover:bg-almendra transition-all"
             >
-              <span>Evaluar mi caso ahora</span>
+              <span>Revisar mi caso ahora</span>
               <svg class="w-4 h-4 ml-2 text-burdeo-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="square" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
@@ -77,7 +78,7 @@ import UrgencyBanner from '../components/UrgencyBanner.astro';
     </div>
   </section>
 
-  <!-- ==================== BARRA DE TRIAJE RÁPIDO ==================== -->
+  <!-- ==================== BARRA DE ORIENTACIÓN INICIAL ==================== -->
   <TriageBar />
 
   <!-- ==================== PROPUESTA DE VALOR: 3 PILARES ==================== -->
@@ -86,10 +87,10 @@ import UrgencyBanner from '../components/UrgencyBanner.astro';
       
       <div class="max-w-3xl mb-16">
         <span class="text-xs font-mono uppercase tracking-widest text-burdeo font-semibold block mb-2">
-          MI FORMA DE LITIGAR
+          MI FORMA DE TRABAJAR
         </span>
         <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl text-burdeo-900 leading-tight">
-          Cada causa exige rigor técnico, presencia personal en tribunales y absoluta honestidad desde el primer día.
+          Cada causa exige análisis serio, información clara y trato directo desde el primer día.
         </h2>
       </div>
 
@@ -102,7 +103,7 @@ import UrgencyBanner from '../components/UrgencyBanner.astro';
           </div>
           <h3 class="font-serif text-xl text-burdeo-900">Diagnóstico Realista y Fundado</h3>
           <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed font-light">
-            No trabajo con conjeturas ni promesas vacías. Antes de iniciar cualquier acción, estudio a fondo los antecedentes o la carpeta investigativa para entregarle un panorama claro y honesto de sus opciones.
+            No trabajo con conjeturas ni promesas vacías. Antes de iniciar cualquier acción, estudio a fondo sus documentos o antecedentes para entregarle un panorama claro y honesto de sus opciones reales.
           </p>
         </div>
 
@@ -111,9 +112,9 @@ import UrgencyBanner from '../components/UrgencyBanner.astro';
           <div class="w-10 h-10 border border-burdeo flex items-center justify-center font-mono text-burdeo text-sm font-semibold">
             02
           </div>
-          <h3 class="font-serif text-xl text-burdeo-900">Presencia en Santiago y V Región</h3>
+          <h3 class="font-serif text-xl text-burdeo-900">Santiago, Viña del Mar y Todo Chile</h3>
           <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed font-light">
-            Conozco el criterio y funcionamiento diario de los Juzgados de Garantía, Tribunales Orales y Tribunales de Familia en Santiago, Viña del Mar y Valparaíso, permitiendo una gestión ágil y oportuna.
+            Atiendo de manera presencial en Santiago y Viña del Mar, y mediante videollamada en todo Chile, adaptando la estrategia a la tramitación digital y audiencias de su tribunal.
           </p>
         </div>
 
@@ -122,9 +123,9 @@ import UrgencyBanner from '../components/UrgencyBanner.astro';
           <div class="w-10 h-10 border border-burdeo flex items-center justify-center font-mono text-burdeo text-sm font-semibold">
             03
           </div>
-          <h3 class="font-serif text-xl text-burdeo-900">Defensa Directa, Sin Intermediarios</h3>
+          <h3 class="font-serif text-xl text-burdeo-900">Dirección Personal de su Causa</h3>
           <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed font-light">
-            Cuando me confía su caso, yo preparo la estrategia, redacto los escritos y comparezco personalmente en cada audiencia. Su causa nunca es delegada en terceros ni procuradores.
+            Cuando me confía su caso, estudio los antecedentes, defino la estrategia y dirijo personalmente su causa de principio a fin, manteniéndolo informado en cada etapa del proceso.
           </p>
         </div>
 
@@ -133,24 +134,77 @@ import UrgencyBanner from '../components/UrgencyBanner.astro';
     </div>
   </section>
 
-  <!-- ==================== BIFURCACIÓN DE ÁREAS DE PRÁCTICA ==================== -->
+  <!-- ==================== BIFURCACIÓN DE ÁREAS DE PRÁCTICA (EQUILIBRADA) ==================== -->
   <section id="areas-de-practica" class="py-20 lg:py-28 bg-burdeo text-crema border-t border-b border-almendra-light/30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center max-w-2xl mx-auto mb-16">
         <span class="text-xs font-mono uppercase tracking-widest text-almendra block mb-2">
-          COMPETENCIA TÉCNICA
+          ESPECIALIDAD PROFESIONAL
         </span>
         <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl text-crema font-normal">
           Áreas de Práctica Jurídica
         </h2>
         <p class="text-xs sm:text-sm text-crema/80 mt-3 font-light">
-          Representación especializada en materias procesales críticas que demandan intervención experta.
+          Orientación y representación judicial dedicada en asuntos familiares y penales.
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
         
+        <!-- Tarjeta Área Familia (Equilibrio visual en la primera posición) -->
+        <div class="bg-burdeo-900 p-8 sm:p-10 border border-almendra-light/40 flex flex-col justify-between space-y-8">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between border-b border-almendra-light/20 pb-4">
+              <span class="text-xs font-mono tracking-widest text-almendra uppercase">ACUERDOS Y LITIGACIÓN</span>
+              <span class="text-xs text-crema/60">Santiago · Viña del Mar</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-crema font-normal">Derecho de Familia</h3>
+            <p class="text-xs sm:text-sm text-crema/80 leading-relaxed font-light">
+              Cuando el conflicto involucra a sus hijos o su patrimonio, cada decisión importa. Lo oriento y represento ante Tribunales de Familia buscando acuerdos sólidos y litigando con firmeza cuando es necesario.
+            </p>
+
+            <ul class="space-y-2 pt-2 text-xs text-crema/90">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-almendra"></span>
+                <span>Cobro de deudas de alimentos y medidas de apremio (Ley 21.389)</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-almendra"></span>
+                <span>Demandas de pensión de alimentos, aumento, rebaja y cese</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-almendra"></span>
+                <span>Cuidado personal (tuición) y relación directa y regular (visitas)</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-almendra"></span>
+                <span>Violencia Intrafamiliar (VIF) ante Tribunal de Familia</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-almendra"></span>
+                <span>Divorcios de común acuerdo y unilaterales por cese efectivo</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-6 border-t border-almendra-light/20 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+            <a 
+              href="/familia" 
+              class="text-xs text-almendra hover:text-crema transition-colors font-medium tracking-wider uppercase inline-flex items-center gap-1"
+            >
+              <span>Ver materias de familia</span>
+              <span>→</span>
+            </a>
+            <a 
+              href="/evaluar?area=familia" 
+              class="px-5 py-2.5 bg-crema text-burdeo-900 text-xs font-bold uppercase tracking-wider text-center hover:bg-almendra transition-colors"
+            >
+              Revisar caso de familia
+            </a>
+          </div>
+        </div>
+
         <!-- Tarjeta Área Penal -->
         <div class="bg-burdeo-900 p-8 sm:p-10 border border-almendra-light/40 flex flex-col justify-between space-y-8">
           <div class="space-y-4">
@@ -160,17 +214,17 @@ import UrgencyBanner from '../components/UrgencyBanner.astro';
             </div>
             <h3 class="font-serif text-2xl sm:text-3xl text-crema font-normal">Derecho Penal</h3>
             <p class="text-xs sm:text-sm text-crema/80 leading-relaxed font-light">
-              Asumo su defensa técnica ante el Ministerio Público, Juzgados de Garantía y Tribunales de Juicio Oral en lo Penal. Cautelo personalmente sus garantías constitucionales y dirijo querellas por delitos contra la propiedad y defraudaciones.
+              Asumo su defensa técnica ante el Ministerio Público, Juzgados de Garantía y Tribunales Orales en lo Penal, así como la representación de víctimas mediante querellas fundadas en antecedentes.
             </p>
 
             <ul class="space-y-2 pt-2 text-xs text-crema/90">
               <li class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 bg-almendra"></span>
-                <span>Defensa en formalizaciones y debate de prisión preventiva</span>
+                <span>Defensa en formalizaciones y discusión de medidas cautelares</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 bg-almendra"></span>
-                <span>Control de detención y primeras diligencias (urgencia 24h)</span>
+                <span>Control de detención y primeras diligencias</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 bg-almendra"></span>
@@ -178,7 +232,7 @@ import UrgencyBanner from '../components/UrgencyBanner.astro';
               </li>
               <li class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 bg-almendra"></span>
-                <span>Querellas criminales por estafas y delitos contra la propiedad</span>
+                <span>Querellas criminales por estafas, lesiones y delitos contra la propiedad</span>
               </li>
               <li class="flex items-center gap-2">
                 <span class="w-1.5 h-1.5 bg-almendra"></span>
@@ -192,67 +246,14 @@ import UrgencyBanner from '../components/UrgencyBanner.astro';
               href="/penal" 
               class="text-xs text-almendra hover:text-crema transition-colors font-medium tracking-wider uppercase inline-flex items-center gap-1"
             >
-              <span>Ver etapas procesales y enfoque penal</span>
+              <span>Ver materias penales</span>
               <span>→</span>
             </a>
             <a 
               href="/evaluar?area=penal" 
               class="px-5 py-2.5 bg-crema text-burdeo-900 text-xs font-bold uppercase tracking-wider text-center hover:bg-almendra transition-colors"
             >
-              Evaluar Causa Penal
-            </a>
-          </div>
-        </div>
-
-        <!-- Tarjeta Área Familia -->
-        <div class="bg-burdeo-900 p-8 sm:p-10 border border-almendra-light/40 flex flex-col justify-between space-y-8">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between border-b border-almendra-light/20 pb-4">
-              <span class="text-xs font-mono tracking-widest text-almendra uppercase">ACUERDOS Y LITIGACIÓN</span>
-              <span class="text-xs text-crema/60">Santiago · Viña del Mar</span>
-            </div>
-            <h3 class="font-serif text-2xl sm:text-3xl text-crema font-normal">Derecho de Familia</h3>
-            <p class="text-xs sm:text-sm text-crema/80 leading-relaxed font-light">
-              Lo represento en conflictos familiares ante los Juzgados de Familia de Santiago y la Región de Valparaíso. Busco soluciones firmes y resguardo patrimonial en pensiones de alimentos, cuidado personal y divorcios.
-            </p>
-
-            <ul class="space-y-2 pt-2 text-xs text-crema/90">
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 bg-almendra"></span>
-                <span>Cobro forzado de alimentos y medidas de apremio (Ley 21.389)</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 bg-almendra"></span>
-                <span>Demandas de pensión de alimentos, aumento, rebaja y cese</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 bg-almendra"></span>
-                <span>Cuidado personal (tuición) unilateral y compartido</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 bg-almendra"></span>
-                <span>Relación directa y regular (fijación y cumplimiento de visitas)</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 bg-almendra"></span>
-                <span>Divorcios de mutuo acuerdo y unilaterales por cese efectivo</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="pt-6 border-t border-almendra-light/20 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-            <a 
-              href="/familia" 
-              class="text-xs text-almendra hover:text-crema transition-colors font-medium tracking-wider uppercase inline-flex items-center gap-1"
-            >
-              <span>Ver etapas procesales y enfoque familia</span>
-              <span>→</span>
-            </a>
-            <a 
-              href="/evaluar?area=familia" 
-              class="px-5 py-2.5 bg-crema text-burdeo-900 text-xs font-bold uppercase tracking-wider text-center hover:bg-almendra transition-colors"
-            >
-              Evaluar Causa Familia
+              Revisar causa penal
             </a>
           </div>
         </div>
@@ -262,8 +263,8 @@ import UrgencyBanner from '../components/UrgencyBanner.astro';
     </div>
   </section>
 
-  <!-- ==================== BANNER DE URGENCIA PENAL ==================== -->
-  <section class="py-12 bg-crema">
+  <!-- ==================== FRANJA DUAL EQUILIBRADA: FAMILIA Y PENAL ==================== -->
+  <section class="py-12 sm:py-16 bg-crema">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <UrgencyBanner />
     </div>
@@ -275,14 +276,13 @@ import UrgencyBanner from '../components/UrgencyBanner.astro';
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
         <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-sm">
+          <div class="relative w-full max-w-xs sm:max-w-sm">
             <div class="absolute -inset-2 border border-almendra/60"></div>
-            <div class="relative bg-crema border border-almendra p-3">
+            <div class="relative bg-crema border border-almendra p-12 sm:p-16 flex items-center justify-center aspect-square">
               <img 
-                id="profile-portrait-img"
-                src="/images/ricardo-guzman-perfil.png" 
-                alt="Ricardo Guzmán Abogado Titular" 
-                class="w-full aspect-square object-cover"
+                src="/images/logo-rg-oscuro.svg" 
+                alt="Monograma Ricardo Guzmán Díaz · Abogado" 
+                class="w-3/4 h-3/4 object-contain"
                 loading="lazy"
               />
             </div>
@@ -298,22 +298,21 @@ import UrgencyBanner from '../components/UrgencyBanner.astro';
           </h2>
           <div class="space-y-4 text-xs sm:text-sm text-charcoal/80 leading-relaxed font-light">
             <p>
-              Soy Ricardo Guzmán, abogado habilitado por la Excelentísima Corte Suprema de Chile, dedicado al ejercicio libre de la profesión en causas penales y de derecho de familia.
+              Soy Ricardo Guzmán Díaz, abogado habilitado por la Excelentísima Corte Suprema, dedicado a la litigación en Derecho de Familia y Derecho Penal, con diplomados en estas materias y ejercicio activo en la tramitación de causas.
             </p>
             <p>
-              A lo largo de mi trayectoria he optado por mantener una práctica acotada y concentrada en Santiago y la Región de Valparaíso. Esto me permite estudiar cada expediente con el tiempo que merece y acompañar personalmente a mis representados en instancias críticas, sin la distancia ni la burocracia de los estudios masivos.
+              He optado por mantener una práctica acotada que me permite estudiar personalmente cada expediente, explicarle con claridad sus opciones reales y acompañarlo durante todo el proceso, con atención presencial en Santiago y Viña del Mar, y por videollamada en todo Chile.
             </p>
-            <!-- [Espacio reservado para formación académica / especializaciones de Ricardo] -->
           </div>
 
           <div class="pt-4 flex flex-wrap items-center gap-6 text-xs font-mono text-burdeo">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-burdeo"></span>
-              <span>Abogado habilitado por la Corte Suprema</span>
+              <span>Habilitado por la Excelentísima Corte Suprema</span>
             </div>
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-burdeo"></span>
-              <span>contacto@ricardoguzman.cl</span>
+              <span>{OFFICIAL_EMAIL}</span>
             </div>
           </div>
         </div>
@@ -321,21 +320,4 @@ import UrgencyBanner from '../components/UrgencyBanner.astro';
       </div>
     </div>
   </section>
-
-  <script>
-    const heroImg = document.getElementById('hero-portrait-img') as HTMLImageElement | null;
-    if (heroImg) {
-      heroImg.addEventListener('error', () => {
-        heroImg.src = '/images/logo-rg-claro.svg';
-        heroImg.className = 'p-12 w-3/4 h-3/4 object-contain opacity-80';
-      });
-    }
-
-    const profileImg = document.getElementById('profile-portrait-img') as HTMLImageElement | null;
-    if (profileImg) {
-      profileImg.addEventListener('error', () => {
-        profileImg.src = '/images/logo-rg-oscuro.svg';
-      });
-    }
-  </script>
 </BaseLayout>

@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { OFFICIAL_EMAIL, OFFICIAL_PHONE_DISPLAY } from '../data/causes';
+---
+
+<BaseLayout
+  title="Política de Privacidad y Tratamiento de Datos | Ricardo Guzmán"
+  description="Política de privacidad y tratamiento de datos personales aplicable al sitio web y evaluador preliminar de casos de Ricardo Guzmán Díaz, abogado."
+>
+  <section class="py-14 sm:py-20 bg-crema-100 text-charcoal">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <header class="space-y-3 border-b border-almendra pb-8">
+        <span class="text-xs font-mono tracking-widest text-burdeo uppercase font-semibold block">
+          INFORMACIÓN LEGAL Y PROTECCIÓN DE DATOS
+        </span>
+        <h1 class="font-serif text-3xl sm:text-4xl text-burdeo-900 font-normal">
+          Política de Privacidad
+        </h1>
+        <p class="text-xs sm:text-sm text-charcoal/75 font-light">
+          Última actualización: diciembre de 2026 · Conforme a la Ley N° 19.628 sobre Protección de la Vida Privada y considerando los estándares de la Ley N° 21.719 sobre Protección de Datos Personales.
+        </p>
+      </header>
+
+      <div class="space-y-8 text-xs sm:text-sm text-charcoal/85 leading-relaxed font-light">
+        
+        <section class="space-y-2.5">
+          <h2 class="font-serif text-xl text-burdeo-900 font-normal">1. Responsable del tratamiento</h2>
+          <p>
+            El responsable del tratamiento de los datos que usted proporcione voluntariamente a través de los canales de contacto vinculados a este sitio web es <strong>Ricardo Guzmán Díaz</strong>, abogado, con correo de contacto <a href={`mailto:${OFFICIAL_EMAIL}`} class="text-burdeo underline underline-offset-4">{OFFICIAL_EMAIL}</a> y teléfono de contacto <span class="font-mono">{OFFICIAL_PHONE_DISPLAY}</span>, con atención presencial en Santiago y Viña del Mar y por videollamada en todo Chile.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="font-serif text-xl text-burdeo-900 font-normal">2. Cómo funciona el formulario evaluador</h2>
+          <p>
+            El evaluador en línea (<code>/evaluar</code>) tiene como única finalidad orientarlo respecto de los requisitos previos exigidos por la ley chilena antes de iniciar acciones judiciales y ordenar su consulta preliminar.
+          </p>
+          <p>
+            <strong>Este sitio web no almacena los antecedentes ingresados en bases de datos propias ni servidores externos.</strong> Al completar el formulario, los datos (nombre, comuna, modalidad preferida y resumen opcional) permanecen en su navegador para redactar un mensaje estructurado que usted decide enviar voluntariamente hacia WhatsApp.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="font-serif text-xl text-burdeo-900 font-normal">3. Finalidad y datos especialmente sensibles</h2>
+          <p>
+            Las consultas en Derecho de Familia y Derecho Penal pueden involucrar información reservada o datos personales sensibles. Los antecedentes que usted decida remitir por WhatsApp, llamada telefónica o correo electrónico serán tratados exclusivamente para:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Evaluar preliminarmente la viabilidad jurídica de su caso y verificar requisitos procesales.</li>
+            <li>Coordinar una reunión de orientación presencial en Santiago o Viña del Mar, o por videollamada en todo Chile.</li>
+            <li>Dar respuesta a su solicitud de representación profesional.</li>
+          </ul>
+          <p>
+            La información que nos entregue será tratada con estricta reserva y amparada por el secreto profesional. En ningún caso será vendida, cedida a terceros ni utilizada para fines comerciales ajenos a su consulta.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="font-serif text-xl text-burdeo-900 font-normal">4. Derechos del titular de los datos</h2>
+          <p>
+            En cualquier momento usted puede ejercer sus derechos de acceso, rectificación, cancelación/supresión y oposición respecto de los datos personales que haya compartido por nuestros canales de contacto directo, escribiendo a <a href={`mailto:${OFFICIAL_EMAIL}`} class="text-burdeo underline underline-offset-4">{OFFICIAL_EMAIL}</a>.
+          </p>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="font-serif text-xl text-burdeo-900 font-normal">5. Medición y tecnologías de análisis</h2>
+          <p>
+            Con el objeto de medir el rendimiento informativo del sitio web y las campañas publicitarias en plataformas digitales, este sitio puede utilizar herramientas estadísticas (como Google Analytics o el Píxel de Meta) para registrar de manera agregada visitas a páginas y clics hacia los botones de contacto, sin acceder al contenido privado de sus conversaciones o antecedentes jurídicos.
+          </p>
+        </section>
+
+      </div>
+
+      <div class="pt-6 border-t border-almendra flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <a href="/evaluar" class="inline-flex items-center gap-2 px-6 py-3 bg-burdeo text-crema text-xs font-bold uppercase tracking-widest hover:bg-burdeo-800 transition-colors">
+          <span>Volver a revisar mi caso</span>
+          <span>→</span>
+        </a>
+        <a href="/" class="text-xs font-mono uppercase tracking-wider text-burdeo hover:underline">
+          ← Volver al inicio
+        </a>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>

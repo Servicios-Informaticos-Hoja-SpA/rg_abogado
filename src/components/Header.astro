@@ -1,4 +1,6 @@
 ---
+import { OFFICIAL_EMAIL } from '../data/causes';
+
 const currentPath = Astro.url.pathname;
 ---
 
@@ -8,10 +10,10 @@ const currentPath = Astro.url.pathname;
       
       <!-- Bloque 1 (Izquierda): Logo Marca Oficial -->
       <div class="justify-self-start flex items-center">
-        <a href="/" class="flex items-center gap-3 group" aria-label="Inicio - Ricardo Guzmán Abogado Litigante">
+        <a href="/" class="flex items-center gap-3 group" aria-label="Inicio - Ricardo Guzmán Abogado">
           <img 
             src="/images/logo-rg-horizontal-claro.svg" 
-            alt="Ricardo Guzmán · Abogado Litigante" 
+            alt="Ricardo Guzmán · Abogado" 
             class="h-8 sm:h-10 w-auto object-contain transition-opacity group-hover:opacity-90"
             width="210"
             height="42"
@@ -31,15 +33,6 @@ const currentPath = Astro.url.pathname;
           )}
         </a>
         <a 
-          href="/penal" 
-          class={`transition-colors py-2 relative whitespace-nowrap ${currentPath === '/penal' ? 'text-almendra' : 'hover:text-almendra'}`}
-        >
-          DERECHO PENAL
-          {currentPath === '/penal' && (
-            <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-almendra" />
-          )}
-        </a>
-        <a 
           href="/familia" 
           class={`transition-colors py-2 relative whitespace-nowrap ${currentPath === '/familia' ? 'text-almendra' : 'hover:text-almendra'}`}
         >
@@ -48,19 +41,28 @@ const currentPath = Astro.url.pathname;
             <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-almendra" />
           )}
         </a>
+        <a 
+          href="/penal" 
+          class={`transition-colors py-2 relative whitespace-nowrap ${currentPath === '/penal' ? 'text-almendra' : 'hover:text-almendra'}`}
+        >
+          DERECHO PENAL
+          {currentPath === '/penal' && (
+            <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-almendra" />
+          )}
+        </a>
       </nav>
 
-      <!-- Bloque 3 (Derecha): Acción y Jurisdicción (Desktop) & Menú Móvil -->
+      <!-- Bloque 3 (Derecha): Acción y Cobertura (Desktop) & Menú Móvil -->
       <div class="justify-self-end flex items-center justify-end gap-5">
         <div class="hidden lg:block text-right">
-          <span class="block text-[10px] uppercase tracking-wider text-almendra font-medium">Jurisdicción</span>
+          <span class="block text-[10px] uppercase tracking-wider text-almendra font-medium">Presencial · Online</span>
           <span class="block text-xs text-crema/80 whitespace-nowrap">Santiago · Viña del Mar</span>
         </div>
         <a 
           href="/evaluar" 
           class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold tracking-wider uppercase border border-almendra text-crema bg-burdeo hover:bg-almendra hover:text-burdeo-900 transition-all duration-200 whitespace-nowrap"
         >
-          Evaluar Caso
+          Revisar mi caso
         </a>
 
         <!-- Botón Menú Móvil -->
@@ -95,14 +97,14 @@ const currentPath = Astro.url.pathname;
   >
     <div class="flex flex-col space-y-4 text-sm font-medium tracking-wider text-crema">
       <a href="/" class="py-2 border-b border-almendra-light/20 hover:text-almendra">INICIO</a>
-      <a href="/penal" class="py-2 border-b border-almendra-light/20 hover:text-almendra">DERECHO PENAL</a>
       <a href="/familia" class="py-2 border-b border-almendra-light/20 hover:text-almendra">DERECHO DE FAMILIA</a>
-      <a href="/evaluar" class="py-2 text-almendra font-semibold">EVALUAR CASO PROCESAL →</a>
+      <a href="/penal" class="py-2 border-b border-almendra-light/20 hover:text-almendra">DERECHO PENAL</a>
+      <a href="/evaluar" class="py-2 text-almendra font-semibold">REVISAR MI CASO →</a>
     </div>
     <div class="pt-4 border-t border-almendra-light/30 text-xs text-crema/70 space-y-1">
-      <p class="font-medium text-crema">Atención Presencial y Telemática</p>
-      <p>Tribunales de Santiago, Viña del Mar y Valparaíso</p>
-      <p class="text-almendra">contacto@ricardoguzman.cl</p>
+      <p class="font-medium text-crema">Atención Presencial y por Videollamada</p>
+      <p>Presencial en Santiago y Viña del Mar · Videollamada en todo Chile</p>
+      <p class="text-almendra">{OFFICIAL_EMAIL}</p>
     </div>
   </div>
 </header>

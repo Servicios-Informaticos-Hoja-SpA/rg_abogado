@@ -1,58 +1,63 @@
 ---
 import { COMMUNES, OFFICIAL_PHONE } from '../data/causes';
 
-// Catálogo de Materias con Reglas de Calificación Jurídica y Orientación según Ley Chilena
+// Catálogo de Materias con Reglas de Calificación Jurídica y Orientación según Ley Chilena (trato formal de usted)
 const MATERIAS_CONFIG = [
   // ==================== DERECHO DE FAMILIA ====================
   {
     id: 'pension-alimentos',
     area: 'familia',
     name: 'Demanda de pensión de alimentos',
-    question: '¿Cuentas con el Certificado de Mediación Frustrada (o existe una causa vigente de Violencia Intrafamiliar)?',
+    question: '¿Cuenta con el Certificado de Mediación Frustrada (o existe una causa vigente de Violencia Intrafamiliar)?',
     yesLabel: 'Sí, cumplo / lo tengo',
     noLabel: 'Aún no / No estoy seguro',
     requirementConfirmedText: 'Cuenta con Certificado de Mediación Frustrada (Art. 106 Ley 19.968).',
-    guidanceText: 'En Chile, el Art. 106 de la Ley 19.968 exige acreditar mediación previa obligatoria antes de presentar cualquiera de estas demandas; de lo contrario, el tribunal la rechazará. Debes pedir hora gratuita en un Centro de Mediación Licitado (mediacionchile.gob.cl con tu ClaveÚnica) o con un mediador privado. Si no hay acuerdo o la otra parte no asiste, te entregarán el Certificado de Mediación Frustrada. Con ese documento en mano, vuelve aquí para presentar tu demanda.',
+    requirementPendingText: 'Aún no cuenta con Certificado de Mediación Frustrada (solicita orientación previa).',
+    guidanceText: 'En Chile, el Art. 106 de la Ley 19.968 exige acreditar mediación previa obligatoria antes de presentar cualquiera de estas demandas; de lo contrario, el tribunal la rechazará. Debe pedir hora gratuita en un Centro de Mediación Licitado (mediacionchile.gob.cl con su ClaveÚnica) o con un mediador privado. Si no hay acuerdo o la otra parte no asiste, le entregarán el Certificado de Mediación Frustrada.',
   },
   {
     id: 'modificacion-alimentos',
     area: 'familia',
     name: 'Aumento, rebaja o cese de alimentos',
-    question: '¿Existe una pensión aprobada judicialmente y ya realizaste mediación previa para intentar modificarla?',
+    question: '¿Existe una pensión aprobada judicialmente y ya realizó mediación previa para intentar modificarla?',
     yesLabel: 'Sí, cumplo / lo tengo',
     noLabel: 'Aún no / No estoy seguro',
     requirementConfirmedText: 'Pensión formalmente vigente y mediación previa realizada.',
-    guidanceText: 'Para modificar una pensión se requiere que exista una resolución o acuerdo aprobado previamente y haber pasado por mediación familiar (mediacionchile.gob.cl). Además, deberás acreditar un cambio sustancial en los ingresos o en la situación de estudios del hijo (como haber cumplido 21 o 28 años). Gestiona primero la mediación frustrada y vuelve con los antecedentes.',
+    requirementPendingText: 'Pendiente de acreditar mediación previa o sentencia vigente (solicita orientación).',
+    guidanceText: 'Para modificar una pensión se requiere que exista una resolución o acuerdo aprobado previamente y haber pasado por mediación familiar (mediacionchile.gob.cl). Además, deberá acreditar un cambio sustancial en los ingresos o en la situación de estudios del hijo (como haber cumplido 21 o 28 años).',
   },
   {
     id: 'cumplimiento-alimentos',
     area: 'familia',
-    name: 'Cobro de deuda de alimentos y apremios',
+    name: 'Cobro de deudas de alimentos y apremios',
     question: '¿La pensión ya fue decretada por un juez o aprobada en mediación?',
     yesLabel: 'Sí, decretada o aprobada',
     noLabel: 'Aún no / Acuerdo de palabra',
     requirementConfirmedText: 'Pensión fijada por tribunal o mediación homologada.',
-    guidanceText: 'Los acuerdos de palabra no permiten exigir liquidación de deuda ni medidas de apremio (arresto, arraigo o retención). Si la pensión nunca se ha formalizado ante un tribunal o mediador, debes iniciar primero una demanda de alimentos.',
+    requirementPendingText: 'Sin pensión formalmente decretada o aprobada aún (solicita orientación inicial).',
+    guidanceText: 'Los acuerdos de palabra no permiten exigir liquidación de deuda ni medidas de apremio (arresto, arraigo o retención). Si la pensión nunca se ha formalizado ante un tribunal o mediador, corresponde iniciar primero una demanda de alimentos.',
   },
   {
     id: 'cuidado-personal',
     area: 'familia',
     name: 'Cuidado personal (Tuición)',
-    question: '¿Cuentas con el Certificado de Mediación Frustrada (o existe una causa vigente de Violencia Intrafamiliar)?',
+    question: '¿Cuenta con el Certificado de Mediación Frustrada (o existe una causa vigente de Violencia Intrafamiliar)?',
     yesLabel: 'Sí, cumplo / lo tengo',
     noLabel: 'Aún no / No estoy seguro',
     requirementConfirmedText: 'Cuenta con Certificado de Mediación Frustrada para cuidado personal.',
-    guidanceText: 'En Chile, el Art. 106 de la Ley 19.968 exige acreditar mediación previa obligatoria antes de presentar cualquiera de estas demandas; de lo contrario, el tribunal la rechazará. Debes pedir hora gratuita en un Centro de Mediación Licitado (mediacionchile.gob.cl con tu ClaveÚnica) o con un mediador privado. Si no hay acuerdo o la otra parte no asiste, te entregarán el Certificado de Mediación Frustrada. Con ese documento en mano, vuelve aquí para presentar tu demanda.',
+    requirementPendingText: 'Aún no cuenta con Certificado de Mediación Frustrada (solicita orientación previa).',
+    guidanceText: 'En Chile, el Art. 106 de la Ley 19.968 exige acreditar mediación previa obligatoria antes de presentar cualquiera de estas demandas; de lo contrario, el tribunal la rechazará. Debe pedir hora gratuita en un Centro de Mediación Licitado (mediacionchile.gob.cl con su ClaveÚnica) o con un mediador privado. Si no hay acuerdo o la otra parte no asiste, le entregarán el Certificado de Mediación Frustrada.',
   },
   {
     id: 'relacion-directa',
     area: 'familia',
     name: 'Relación directa y regular (Visitas)',
-    question: '¿Cuentas con el Certificado de Mediación Frustrada (o existe una causa vigente de Violencia Intrafamiliar)?',
+    question: '¿Cuenta con el Certificado de Mediación Frustrada (o existe una causa vigente de Violencia Intrafamiliar)?',
     yesLabel: 'Sí, cumplo / lo tengo',
     noLabel: 'Aún no / No estoy seguro',
     requirementConfirmedText: 'Cuenta con Certificado de Mediación Frustrada para régimen comunicacional.',
-    guidanceText: 'En Chile, el Art. 106 de la Ley 19.968 exige acreditar mediación previa obligatoria antes de presentar cualquiera de estas demandas; de lo contrario, el tribunal la rechazará. Debes pedir hora gratuita en un Centro de Mediación Licitado (mediacionchile.gob.cl con tu ClaveÚnica) o con un mediador privado. Si no hay acuerdo o la otra parte no asiste, te entregarán el Certificado de Mediación Frustrada. Con ese documento en mano, vuelve aquí para presentar tu demanda.',
+    requirementPendingText: 'Aún no cuenta con Certificado de Mediación Frustrada (solicita orientación previa).',
+    guidanceText: 'En Chile, el Art. 106 de la Ley 19.968 exige acreditar mediación previa obligatoria antes de presentar cualquiera de estas demandas; de lo contrario, el tribunal la rechazará. Debe pedir hora gratuita en un Centro de Mediación Licitado (mediacionchile.gob.cl con su ClaveÚnica) o con un mediador privado. Si no hay acuerdo o la otra parte no asiste, le entregarán el Certificado de Mediación Frustrada.',
   },
   {
     id: 'vif-familia',
@@ -63,7 +68,7 @@ const MATERIAS_CONFIG = [
     yesLabel: 'Sí, hay peligro actual',
     noLabel: 'No, la situación está resguardada',
     requirementConfirmedText: 'Causa VIF ante Tribunal de Familia con seguridad personal resguardada.',
-    emergencyText: 'Si estás frente a una agresión o peligro actual, llama de inmediato a Carabineros (133), PDI (134) o al fono de orientación 1455. Una vez resguardada tu seguridad y hecha la denuncia, contáctame para representarte en el tribunal.',
+    emergencyText: 'Si está frente a una agresión o peligro actual, llame de inmediato a Carabineros (133), PDI (134) o al fono de orientación 1455. Una vez resguardada su seguridad y realizada la denuncia, contácteme para representarlo ante el tribunal.',
   },
   {
     id: 'divorcio-mutuo',
@@ -73,7 +78,8 @@ const MATERIAS_CONFIG = [
     yesLabel: 'Sí, cumplimos plazo y documento',
     noLabel: 'Aún no / No estoy seguro',
     requirementConfirmedText: 'Más de 1 año de cese de convivencia acreditado documentalmente.',
-    guidanceText: 'Conforme a la Ley de Matrimonio Civil, si se casaron después del 17 de noviembre de 2004, la separación de hecho no se prueba con testigos: solo sirve el Acta de Cese de Convivencia firmada ante el Registro Civil (y notificada judicialmente al otro cónyuge si es unilateral). Si aún no lo has hecho, acude al Registro Civil para dejar constancia formal y que comience a correr el plazo legal.',
+    requirementPendingText: 'En verificación de plazo de 1 año o Acta de Cese de Convivencia (solicita orientación).',
+    guidanceText: 'Conforme a la Ley de Matrimonio Civil, si se casaron después del 17 de noviembre de 2004, la separación de hecho no se prueba con testigos: solo sirve el Acta de Cese de Convivencia firmada ante el Registro Civil (y notificada judicialmente al otro cónyuge si es unilateral). Si aún no lo ha hecho, conviene acudir al Registro Civil para dejar constancia formal.',
   },
   {
     id: 'divorcio-unilateral',
@@ -83,68 +89,72 @@ const MATERIAS_CONFIG = [
     yesLabel: 'Sí, cumplimos plazo y documento',
     noLabel: 'Aún no / No estoy seguro',
     requirementConfirmedText: 'Más de 3 años de cese de convivencia acreditado documentalmente.',
-    guidanceText: 'Conforme a la Ley de Matrimonio Civil, si se casaron después del 17 de noviembre de 2004, la separación de hecho no se prueba con testigos: solo sirve el Acta de Cese de Convivencia firmada ante el Registro Civil (y notificada judicialmente al otro cónyuge si es unilateral). Si aún no lo has hecho, acude al Registro Civil para dejar constancia formal y que comience a correr el plazo legal.',
+    requirementPendingText: 'En verificación de plazo de 3 años o Acta de Cese de Convivencia (solicita orientación).',
+    guidanceText: 'Conforme a la Ley de Matrimonio Civil, si se casaron después del 17 de noviembre de 2004, la separación de hecho no se prueba con testigos: solo sirve el Acta de Cese de Convivencia firmada ante el Registro Civil (y notificada judicialmente al otro cónyuge si es unilateral). Si aún no lo ha hecho, conviene acudir al Registro Civil para dejar constancia formal.',
   },
 
   // ==================== DERECHO PENAL ====================
   {
     id: 'control-detencion',
     area: 'penal',
-    name: 'Control de detención (Urgencia 24h)',
+    name: 'Control de detención (Atención prioritaria)',
     isUrgency: true,
-    requirementConfirmedText: 'Urgencia penal en curso por control de detención 24h.',
+    requirementConfirmedText: 'Atención prioritaria por audiencia de control de detención.',
   },
   {
     id: 'formalizacion',
     area: 'penal',
     name: 'Defensa en investigación y formalización',
-    question: '¿Faltan al menos 3 días hábiles para tu audiencia de formalización o citación en Fiscalía?',
+    question: '¿Faltan al menos 3 días hábiles para su audiencia de formalización o citación en Fiscalía?',
     yesLabel: 'Sí, faltan 3 o más días hábiles',
     noLabel: 'No, es en menos de 72 horas',
     requirementConfirmedText: 'Audiencia con margen superior a 3 días hábiles.',
-    guidanceText: 'Una defensa técnica seria exige solicitar la carpeta investigativa en Fiscalía y reunir documentos de arraigo antes de la audiencia. Si tu citación es en menos de 72 horas hábiles, te recomiendo acudir directamente a la Defensoría Penal Pública asignada en el tribunal para esa primera audiencia, y luego contactarme si deseas que asuma la defensa durante el resto del proceso.',
+    requirementPendingText: 'Audiencia en menos de 72 horas hábiles o fecha por confirmar (solicita orientación).',
+    guidanceText: 'Una defensa técnica seria exige solicitar la carpeta investigativa en Fiscalía y reunir documentos de arraigo antes de la audiencia. Si su citación es en menos de 72 horas hábiles, le recomiendo acudir de inmediato a la Defensoría Penal Pública asignada en el tribunal para esa primera audiencia, aunque puede escribirnos por WhatsApp para evaluar los pasos siguientes.',
   },
   {
     id: 'querella-victima',
     area: 'penal',
     name: 'Querella penal por víctima',
-    question: '¿Ya estampaste la denuncia en Carabineros, PDI o Fiscalía y cuentas con antecedentes de respaldo?',
+    question: '¿Ya estampó la denuncia en Carabineros, PDI o Fiscalía y cuenta con antecedentes de respaldo?',
     yesLabel: 'Sí, denuncia hecha y antecedentes',
     noLabel: 'Aún no / No estoy seguro',
     requirementConfirmedText: 'Denuncia realizada y medios probatorios iniciales recopilados.',
-    guidanceText: 'Antes de redactar una querella es indispensable resguardar toda la evidencia (comprobantes de transferencia, contratos, correos o constatación de lesiones) y realizar la denuncia ante Fiscalía o policía para obtener el número RUC de la causa. Reúne esos documentos y vuelve aquí para evaluar la querella.',
+    requirementPendingText: 'Aún no cuenta con denuncia previa o respaldos reunidos (solicita orientación).',
+    guidanceText: 'Antes de redactar una querella es indispensable resguardar toda la evidencia (comprobantes de transferencia, contratos, correos o constatación de lesiones) y realizar la denuncia ante Fiscalía o policía para obtener el número RUC de la causa.',
   },
   {
     id: 'ley-emilia',
     area: 'penal',
     name: 'Delitos Ley 18.290 (Conducción en estado de ebriedad)',
     isDirect: true,
-    requirementConfirmedText: 'Causa penal por conducción Ley 18.290 (atención directa).',
+    requirementConfirmedText: 'Citación o procedimiento policial bajo Ley 18.290.',
   },
   {
     id: 'recursos-penales',
     area: 'penal',
     name: 'Recursos penales (Apelación, nulidad, amparo)',
-    question: '¿La resolución o sentencia fue dictada hace menos de 5 a 10 días (o existe una orden de detención vigente)?',
-    yesLabel: 'Sí, dentro del plazo legal',
-    noLabel: 'No, pasaron más días',
-    requirementConfirmedText: 'Plazo procesal de impugnación vigente.',
-    guidanceText: 'En el proceso penal chileno los plazos para apelar (5 días) o pedir nulidad (10 días) son legales y fatales. Una vez vencido ese plazo, la resolución queda firme y no es posible impugnarla por esta vía.',
+    question: '¿La resolución judicial fue dictada recientemente (dentro del plazo legal) y cuenta con copia del fallo?',
+    yesLabel: 'Sí, dentro de plazo y con copia',
+    noLabel: 'Aún no / No estoy seguro',
+    requirementConfirmedText: 'Resolución vigente dentro de plazo legal con copia íntegra.',
+    requirementPendingText: 'En verificación de vigencia del plazo o copia de resolución (solicita orientación).',
+    guidanceText: 'Los recursos penales (como apelación o nulidad) tienen plazos legales muy breves que corren desde la notificación del fallo (5 o 10 días según el caso). Conviene descargar de inmediato la copia de la resolución desde el Portal del Poder Judicial (oficinajudicialvirtual.pjud.cl) para verificar la fecha.',
   },
 ];
 ---
 
-<div id="evaluator-root" class="max-w-3xl mx-auto bg-crema-100 border border-almendra shadow-subtle text-charcoal">
+<div class="bg-crema border border-almendra shadow-subtle" id="evaluator-container">
   
-  <!-- Stepper Header -->
-  <div class="bg-burdeo-900 text-crema px-6 py-5 border-b border-almendra-light/40">
-    <div class="flex items-center justify-between">
+  <!-- Cabecera de Progreso del Evaluador -->
+  <div class="bg-burdeo-900 text-crema px-6 py-5 sm:px-8 border-b border-almendra/30">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <div>
-        <span class="text-[11px] font-mono tracking-widest text-almendra uppercase block mb-1">
-          EVALUADOR EN LÍNEA
+        <span class="text-[11px] font-mono tracking-widest text-almendra uppercase font-semibold block">
+          ORIENTACIÓN EN LÍNEA
         </span>
-        <h2 class="font-serif text-xl sm:text-2xl text-crema font-normal">
-          Filtro de Requisitos Legales
+        <h2 class="font-serif text-lg sm:text-xl text-crema font-normal">
+          Revisión de requisitos y antecedentes
         </h2>
       </div>
       <div id="step-counter" class="text-xs font-mono text-almendra tracking-wider">
@@ -160,34 +170,19 @@ const MATERIAS_CONFIG = [
     </div>
   </div>
 
-  <!-- Contenedor con altura mínima estable para evitar saltos molestos -->
+  <!-- Contenedor con altura mínima estable para evitar saltos -->
   <div class="p-6 sm:p-10 min-h-[460px] flex flex-col justify-start">
 
     <!-- ==================== PASO 1: SELECCIÓN DE ÁREA ==================== -->
     <div id="step-1" class="space-y-6">
       <div>
-        <h3 class="font-serif text-xl sm:text-2xl text-burdeo-900 mb-2 font-normal">1. Selecciona el área de tu consulta</h3>
+        <h3 class="font-serif text-xl sm:text-2xl text-burdeo-900 mb-2 font-normal">1. ¿En qué área necesita orientación?</h3>
         <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed font-light">
-          Indica la materia jurídica para comprobar los requisitos procesales exigidos por los tribunales chilenos.
+          Seleccione la materia de su consulta para revisar qué documentos o plazos exige la ley antes de iniciar acciones.
         </p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-        <!-- Botón Penal -->
-        <button
-          type="button"
-          data-area-choice="penal"
-          class="area-btn text-left p-6 border border-almendra bg-crema hover:border-burdeo hover:bg-crema-200/50 transition-all group focus:outline-none focus:ring-1 focus:ring-burdeo"
-        >
-          <div class="flex items-center justify-between mb-2">
-            <h4 class="font-serif text-xl text-burdeo-900 group-hover:text-burdeo font-normal">Derecho Penal</h4>
-            <span class="text-almendra group-hover:text-burdeo transition-transform group-hover:translate-x-1 font-mono">→</span>
-          </div>
-          <p class="text-xs text-charcoal/70 leading-relaxed font-light">
-            Citaciones de Fiscalía, formalizaciones, medidas cautelares, querellas y juicios orales.
-          </p>
-        </button>
-
         <!-- Botón Familia -->
         <button
           type="button"
@@ -199,7 +194,22 @@ const MATERIAS_CONFIG = [
             <span class="text-almendra group-hover:text-burdeo transition-transform group-hover:translate-x-1 font-mono">→</span>
           </div>
           <p class="text-xs text-charcoal/70 leading-relaxed font-light">
-            Pensión de alimentos, cobro de deudas, cuidado personal, relación directa y regular, y divorcios.
+            Pensión de alimentos, cobro de deudas de alimentos, cuidado personal, visitas, VIF y divorcios.
+          </p>
+        </button>
+
+        <!-- Botón Penal -->
+        <button
+          type="button"
+          data-area-choice="penal"
+          class="area-btn text-left p-6 border border-almendra bg-crema hover:border-burdeo hover:bg-crema-200/50 transition-all group focus:outline-none focus:ring-1 focus:ring-burdeo"
+        >
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-serif text-xl text-burdeo-900 group-hover:text-burdeo font-normal">Derecho Penal</h4>
+            <span class="text-almendra group-hover:text-burdeo transition-transform group-hover:translate-x-1 font-mono">→</span>
+          </div>
+          <p class="text-xs text-charcoal/70 leading-relaxed font-light">
+            Citaciones de Fiscalía, formalizaciones, medidas cautelares, querellas y control de detención.
           </p>
         </button>
       </div>
@@ -208,19 +218,19 @@ const MATERIAS_CONFIG = [
         <svg class="w-4 h-4 text-burdeo flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="square" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <span>Jurisdicción presencial en Santiago (RM) y Viña del Mar / Valparaíso (V Región).</span>
+        <span>Atención presencial en Santiago y Viña del Mar, y mediante videollamada en todo Chile.</span>
       </div>
     </div>
 
 
-    <!-- ==================== PASO 2: MATERIA Y PREGUNTAS PRE-CALIFICADORAS ==================== -->
+    <!-- ==================== PASO 2: MATERIA Y VERIFICACIÓN ==================== -->
     <div id="step-2" class="hidden space-y-6">
       <div class="flex items-center justify-between">
         <div>
           <span id="selected-area-badge" class="inline-block text-[10px] font-mono tracking-wider uppercase px-2 py-0.5 bg-burdeo text-crema mb-1">
             ÁREA SELECCIONADA
           </span>
-          <h3 class="font-serif text-xl text-burdeo-900 font-normal">2. Identifica tu causa y verifica requisitos</h3>
+          <h3 class="font-serif text-xl text-burdeo-900 font-normal">2. ¿Cuál es su situación?</h3>
         </div>
         <button 
           type="button" 
@@ -234,32 +244,32 @@ const MATERIAS_CONFIG = [
       <!-- Selector de Materia -->
       <div>
         <label for="cause-select" class="block text-xs font-mono uppercase tracking-wider text-charcoal/80 mb-2">
-          Selecciona la materia específica:
+          Seleccione su situación específica:
         </label>
         <select 
           id="cause-select" 
           class="w-full bg-crema-200/70 border border-almendra text-charcoal text-sm p-3 focus:border-burdeo focus:ring-1 focus:ring-burdeo cursor-pointer"
         >
-          <option value="">-- Selecciona una materia --</option>
+          <option value="">-- Seleccione una situación --</option>
         </select>
       </div>
 
-      <!-- CASO A: URGENCIA CONTROL DE DETENCIÓN (PENAL) -->
+      <!-- CASO A: ATENCIÓN PRIORITARIA CONTROL DE DETENCIÓN (PENAL) -->
       <div id="urgency-container" class="hidden bg-burdeo-950 text-crema p-6 sm:p-7 border border-almendra/40 space-y-4">
         <h4 class="font-serif text-2xl text-crema font-normal leading-snug">
-          Control de detención en curso (Plazo fatal 24h)
+          Control de detención en curso
         </h4>
         <p class="text-xs sm:text-sm text-crema/85 leading-relaxed font-light">
-          La ley procesal penal establece un plazo perentorio de 24 horas para poner al detenido a disposición del Juzgado de Garantía. Para cautelar sus garantías constitucionales y preparar la oposición a la prisión preventiva, comunícate de inmediato:
+          La ley establece un plazo breve e improrrogable para poner al detenido a disposición del Juzgado de Garantía. Para revisar disponibilidad y coordinar asistencia prioritaria en Santiago o Viña del Mar, comuníquese directamente:
         </p>
 
         <!-- Checklist de antecedentes -->
         <div class="p-3.5 bg-burdeo-900/90 border-l-2 border-almendra text-xs text-crema/90 space-y-1">
           <span class="font-mono text-[11px] uppercase tracking-wider text-almendra font-semibold block">
-            Información que debes tener a mano:
+            Información que conviene tener a mano:
           </span>
           <p class="leading-relaxed font-light">
-            Nombre completo del detenido, RUT, comisaría donde se encuentra y tribunal donde pasará a control.
+            Nombre completo del detenido, RUT, comisaría donde se encuentra y juzgado donde pasará a control.
           </p>
         </div>
 
@@ -271,7 +281,7 @@ const MATERIAS_CONFIG = [
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="square" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
             </svg>
-            <span>Llamar ahora por teléfono</span>
+            <span>Llamada prioritaria</span>
           </a>
           <a 
             id="btn-urgency-whatsapp"
@@ -280,7 +290,7 @@ const MATERIAS_CONFIG = [
             rel="noopener noreferrer"
             class="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-crema hover:bg-almendra text-burdeo-900 font-bold text-xs uppercase tracking-wider transition-colors"
           >
-            <span>WhatsApp urgente 24h</span>
+            <span>WhatsApp prioritario</span>
             <span>→</span>
           </a>
         </div>
@@ -290,10 +300,10 @@ const MATERIAS_CONFIG = [
       <div id="direct-container" class="hidden bg-crema-200/60 border border-almendra p-5 space-y-4">
         <div class="space-y-1">
           <span class="text-[11px] font-mono uppercase tracking-wider text-burdeo font-semibold block">
-            Atención Directa
+            Revisión Directa
           </span>
           <p class="text-xs sm:text-sm text-charcoal leading-relaxed font-light">
-            Esta materia cuenta con atención directa sin dilación procesal. Ingresa tus datos para coordinar de inmediato la defensa técnica.
+            Esta materia no exige certificados previos adicionales. Ingrese sus datos para coordinar la revisión de su citación o procedimiento.
           </p>
         </div>
         <div>
@@ -312,12 +322,11 @@ const MATERIAS_CONFIG = [
       <div id="question-container" class="hidden bg-crema-200/50 border border-almendra p-6 space-y-5">
         <div>
           <span class="text-[10px] font-mono uppercase tracking-wider text-burdeo font-semibold block mb-1">
-            VERIFICACIÓN DE REQUISITO LEGAL
+            REQUISITO PREVIO SEGÚN LA LEY
           </span>
           <h4 id="question-text" class="font-serif text-lg sm:text-xl text-burdeo-900 leading-snug"></h4>
         </div>
 
-        <!-- Botones de Respuesta Sí / No (Sí pasa directo a la siguiente etapa) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <button
             type="button"
@@ -337,39 +346,38 @@ const MATERIAS_CONFIG = [
         </div>
       </div>
 
-      <!-- TARJETA EDITORIAL: ¿QUÉ DEBES HACER ANTES? (RESPUESTA NO) -->
+      <!-- TARJETA EDITORIAL: ORIENTACIÓN PREVIA + DERIVACIÓN A WHATSAPP (RESPUESTA NO) -->
       <div id="guidance-card" class="hidden bg-crema border border-almendra p-6 sm:p-7 space-y-4">
         <span class="text-[11px] font-mono tracking-widest text-burdeo uppercase font-semibold block">
           ORIENTACIÓN LEGAL PREVIA
         </span>
 
         <h4 class="font-serif text-xl sm:text-2xl text-burdeo-900 font-normal leading-snug">
-          ¿Qué debes hacer antes de iniciar esta acción?
+          ¿Qué debe hacer antes de iniciar esta acción?
         </h4>
 
         <p id="guidance-text" class="text-xs sm:text-sm text-charcoal/85 leading-relaxed font-light"></p>
 
-        <!-- Botones de Acción de la Tarjeta de Orientación -->
+        <div class="p-3.5 bg-crema-200/80 border-l-2 border-burdeo text-xs text-charcoal/80 leading-relaxed font-light">
+          Si necesita orientación sobre cómo reunir estos antecedentes o quiere que revisemos su situación particular, igual puede enviar su caso a nuestro WhatsApp.
+        </div>
+
         <div class="pt-3 border-t border-almendra/40 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <button
             type="button"
-            id="btn-guidance-reset"
-            class="px-5 py-3 border border-burdeo text-burdeo hover:bg-burdeo hover:text-crema text-xs font-mono font-medium uppercase tracking-wider transition-colors text-center"
+            id="btn-guidance-whatsapp"
+            class="group flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-burdeo text-crema hover:bg-burdeo-800 text-xs font-mono font-semibold uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 text-center"
           >
-            Volver a evaluar otra materia
+            <span>Continuar a WhatsApp para orientación</span>
+            <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
           </button>
           <button
             type="button"
-            id="btn-guidance-understood"
-            class="px-5 py-3 bg-crema-200/80 hover:bg-almendra text-charcoal text-xs font-mono font-medium uppercase tracking-wider transition-colors text-center"
+            id="btn-guidance-reset"
+            class="px-5 py-3.5 border border-burdeo/40 text-burdeo hover:border-burdeo hover:bg-crema-200/60 text-xs font-mono font-medium uppercase tracking-wider transition-colors text-center"
           >
-            Entendido, volveré cuando tenga el documento
+            Cambiar situación
           </button>
-        </div>
-
-        <!-- Mensaje de despedida cordial si hace clic en "Entendido" -->
-        <div id="understood-message" class="hidden p-3.5 bg-crema-200/90 border-l-2 border-burdeo text-xs text-charcoal/85 leading-relaxed font-light">
-          Te esperaré cuando dispongas de este trámite para presentar una acción sólida y jurídicamente admisible ante el tribunal. ¡Mucho éxito en tu gestión!
         </div>
       </div>
 
@@ -406,7 +414,7 @@ const MATERIAS_CONFIG = [
             id="btn-vif-safe"
             class="text-xs text-burdeo hover:underline font-mono uppercase tracking-wider"
           >
-            Ya estoy en un lugar seguro, deseo evaluar mi representación judicial →
+            Ya me encuentro en un lugar seguro, deseo evaluar mi representación judicial →
           </button>
         </div>
       </div>
@@ -414,14 +422,14 @@ const MATERIAS_CONFIG = [
     </div>
 
 
-    <!-- ==================== PASO 3: FICHA DE CONTACTO & WHATSAPP ==================== -->
+    <!-- ==================== PASO 3: DATOS PARA COORDINAR CONTACTO ==================== -->
     <div id="step-3" class="hidden space-y-6">
       <div class="flex items-center justify-between">
         <div>
           <span class="inline-block text-[10px] font-mono tracking-wider uppercase px-2 py-0.5 bg-burdeo text-crema mb-1">
             ETAPA FINAL
           </span>
-          <h3 class="font-serif text-xl sm:text-2xl text-burdeo-900 font-normal">3. Ficha de contacto y canalización</h3>
+          <h3 class="font-serif text-xl sm:text-2xl text-burdeo-900 font-normal">3. Sus datos para coordinar el contacto</h3>
         </div>
         <button 
           type="button" 
@@ -432,14 +440,14 @@ const MATERIAS_CONFIG = [
         </button>
       </div>
 
-      <!-- Resumen en colores corporativos con confirmación de calificación -->
+      <!-- Resumen en colores corporativos -->
       <div class="bg-crema-200/70 border border-almendra p-4 sm:p-5 space-y-2 text-xs">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-almendra/40 pb-2">
-          <span class="text-charcoal/60 uppercase font-mono text-[10px]">Causa calificada:</span>
+          <span class="text-charcoal/60 uppercase font-mono text-[10px]">Materia seleccionada:</span>
           <span id="summary-cause-name" class="font-serif text-sm font-semibold text-burdeo-900"></span>
         </div>
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-1">
-          <span class="text-charcoal/60 uppercase font-mono text-[10px] flex-shrink-0">Requisito validado:</span>
+          <span id="summary-requirement-label" class="text-charcoal/60 uppercase font-mono text-[10px] flex-shrink-0">Requisito confirmado:</span>
           <span id="summary-requirement" class="text-burdeo-900 font-medium sm:text-right"></span>
         </div>
       </div>
@@ -463,14 +471,14 @@ const MATERIAS_CONFIG = [
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label for="client-commune" class="block text-xs font-mono uppercase tracking-wider text-charcoal/80 mb-1">
-              Comuna / Jurisdicción <span class="text-burdeo">*</span>
+              Comuna / Región <span class="text-burdeo">*</span>
             </label>
             <select 
               id="client-commune" 
               required
               class="w-full bg-crema-200/60 border border-almendra text-charcoal text-sm p-3 focus:border-burdeo focus:ring-1 focus:ring-burdeo"
             >
-              <option value="">-- Selecciona tu comuna --</option>
+              <option value="">-- Seleccione su comuna --</option>
               {COMMUNES.map((comuna) => (
                 <option value={comuna}>{comuna}</option>
               ))}
@@ -487,10 +495,10 @@ const MATERIAS_CONFIG = [
               class="w-full bg-crema-200/60 border border-almendra text-charcoal text-sm p-3 focus:border-burdeo focus:ring-1 focus:ring-burdeo"
             >
               <option id="opt-presencial" value="Presencial en Santiago o Viña del Mar">Presencial en Santiago o Viña del Mar</option>
-              <option id="opt-telematica" value="Videollamada / Telemática">Videollamada / Telemática</option>
+              <option id="opt-videollamada" value="Videollamada (Todo Chile)">Videollamada (Todo Chile)</option>
             </select>
             <p id="preference-hint" class="hidden text-[11px] text-burdeo mt-1.5 font-mono uppercase tracking-wider">
-              Atención telemática obligatoria para causas fuera de Santiago y V Región
+              Atención por videollamada para causas fuera de Santiago y V Región
             </p>
           </div>
         </div>
@@ -503,7 +511,7 @@ const MATERIAS_CONFIG = [
             id="client-details" 
             rows="3" 
             maxlength="280"
-            placeholder="Indica brevemente el tribunal, monto o situación relevante..."
+            placeholder="Indique brevemente el tribunal, fechas relevantes o su consulta..."
             class="w-full bg-crema-200/60 border border-almendra text-charcoal text-sm p-3 focus:border-burdeo focus:ring-1 focus:ring-burdeo resize-none font-light"
           ></textarea>
         </div>
@@ -517,8 +525,8 @@ const MATERIAS_CONFIG = [
             <span>Continuar en WhatsApp</span>
             <span class="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1.5">→</span>
           </button>
-          <p class="text-[11px] text-charcoal/60 text-center mt-3 font-light">
-            Se abrirá WhatsApp directamente con tu consulta estructurada para que Ricardo Guzmán evalúe tu caso.
+          <p class="text-[11px] text-charcoal/65 text-center mt-3 font-light">
+            Se abrirá WhatsApp directamente con su resumen estructurado. Al continuar, acepta nuestra <a href="/privacidad" class="text-burdeo underline underline-offset-2 hover:text-burdeo-900">Política de Privacidad</a>.
           </p>
         </div>
 
@@ -529,11 +537,10 @@ const MATERIAS_CONFIG = [
 </div>
 
 <script is:inline define:vars={{ MATERIAS_CONFIG, OFFICIAL_PHONE }}>
-  // Variables de Estado
   let currentMateria = null;
   let confirmedRequirementText = '';
+  let meetsRequirement = true;
 
-  // Elementos DOM
   const step1 = document.getElementById('step-1');
   const step2 = document.getElementById('step-2');
   const step3 = document.getElementById('step-3');
@@ -546,7 +553,6 @@ const MATERIAS_CONFIG = [
   const causeSelect = document.getElementById('cause-select');
   const selectedAreaBadge = document.getElementById('selected-area-badge');
 
-  // Contenedores del Paso 2
   const urgencyContainer = document.getElementById('urgency-container');
   const directContainer = document.getElementById('direct-container');
   const btnDirectAdvance = document.getElementById('btn-direct-advance');
@@ -560,8 +566,7 @@ const MATERIAS_CONFIG = [
   const guidanceCard = document.getElementById('guidance-card');
   const guidanceText = document.getElementById('guidance-text');
   const btnGuidanceReset = document.getElementById('btn-guidance-reset');
-  const btnGuidanceUnderstood = document.getElementById('btn-guidance-understood');
-  const understoodMessage = document.getElementById('understood-message');
+  const btnGuidanceWhatsapp = document.getElementById('btn-guidance-whatsapp');
 
   const vifEmergencyCard = document.getElementById('vif-emergency-card');
   const vifEmergencyText = document.getElementById('vif-emergency-text');
@@ -572,6 +577,7 @@ const MATERIAS_CONFIG = [
   const btnUrgencyWhatsapp = document.getElementById('btn-urgency-whatsapp');
 
   const summaryCauseName = document.getElementById('summary-cause-name');
+  const summaryRequirementLabel = document.getElementById('summary-requirement-label');
   const summaryRequirement = document.getElementById('summary-requirement');
   const contactForm = document.getElementById('contact-form');
 
@@ -580,13 +586,22 @@ const MATERIAS_CONFIG = [
   const optPresencial = document.getElementById('opt-presencial');
   const preferenceHint = document.getElementById('preference-hint');
 
-  // Ajuste automático de modalidad según comuna seleccionada
+  // Mapa de compatibilidad de IDs antiguos/alternativos
+  const MATERIA_ALIASES = {
+    'cobro-alimentos-apremios': 'cumplimiento-alimentos',
+    'divorcio-comun-acuerdo': 'divorcio-mutuo',
+    'relacion-directa-regular': 'relacion-directa',
+    'defensa-formalizacion': 'formalizacion',
+    'delitos-transito': 'ley-emilia',
+  };
+
+  // Ajuste automático de modalidad según comuna/región seleccionada
   clientCommune?.addEventListener('change', () => {
     const val = clientCommune.value;
-    const isOtherRegion = val.includes('Otra región') || val.includes('telemática');
+    const isVideoOnly = val.includes('Otra región') || val.includes('videollamada');
 
-    if (isOtherRegion) {
-      if (clientPreference) clientPreference.value = 'Videollamada / Telemática';
+    if (isVideoOnly) {
+      if (clientPreference) clientPreference.value = 'Videollamada (Todo Chile)';
       if (optPresencial) {
         optPresencial.disabled = true;
         optPresencial.hidden = true;
@@ -601,7 +616,6 @@ const MATERIAS_CONFIG = [
     }
   });
 
-  // Actualizar Stepper UI de forma limpia y estable (sin scroll brusco)
   function setStep(step) {
     if (stepDisplay) stepDisplay.textContent = step.toString();
 
@@ -609,24 +623,22 @@ const MATERIAS_CONFIG = [
     step2.classList.toggle('hidden', step !== 2);
     step3.classList.toggle('hidden', step !== 3);
 
-    // Barras de progreso
     barStep1.className = step >= 1 ? 'h-1 bg-almendra transition-all' : 'h-1 bg-crema/20 transition-all';
     barStep2.className = step >= 2 ? 'h-1 bg-almendra transition-all' : 'h-1 bg-crema/20 transition-all';
     barStep3.className = step >= 3 ? 'h-1 bg-almendra transition-all' : 'h-1 bg-crema/20 transition-all';
   }
 
-  // Cargar causas del área elegida
   function loadCausesForArea(area) {
     if (selectedAreaBadge) {
       selectedAreaBadge.textContent = area === 'penal' ? 'DERECHO PENAL' : 'DERECHO DE FAMILIA';
     }
 
-    causeSelect.innerHTML = '<option value="">-- Selecciona una materia --</option>';
+    causeSelect.innerHTML = '<option value="">-- Seleccione una situación --</option>';
     const filtered = MATERIAS_CONFIG.filter((c) => c.area === area);
     filtered.forEach((c) => {
       const opt = document.createElement('option');
       opt.value = c.id;
-      opt.textContent = c.isUrgency ? `[URGENCIA] ${c.name}` : c.name;
+      opt.textContent = c.name;
       causeSelect.appendChild(opt);
     });
 
@@ -638,23 +650,20 @@ const MATERIAS_CONFIG = [
     directContainer.classList.add('hidden');
     questionContainer.classList.add('hidden');
     guidanceCard.classList.add('hidden');
-    understoodMessage.classList.add('hidden');
     vifEmergencyCard.classList.add('hidden');
   }
 
-  // Manejar cambio de causa seleccionada
   function handleCauseChange(causeId) {
     currentMateria = MATERIAS_CONFIG.find((c) => c.id === causeId) || null;
     hideAllPaso2Panels();
 
     if (!currentMateria) return;
 
-    // 1. Caso Urgencia (Control de Detención)
     if (currentMateria.isUrgency) {
       urgencyContainer.classList.remove('hidden');
       const cleanPhone = OFFICIAL_PHONE.replace(/[^0-9]/g, '');
       const urgencyMsg = encodeURIComponent(
-        '*URGENCIA PENAL · CONTROL DE DETENCIÓN*\nRequiero asistencia jurídica urgente para una persona privada de libertad en las últimas 24 horas.\nSantiago / Viña del Mar'
+        '*ATENCIÓN PENAL PRIORITARIA · CONTROL DE DETENCIÓN*\nSolicito asistencia jurídica para una persona detenida que pasará a control de detención.\nComuna / Juzgado: A indicar'
       );
       if (btnUrgencyWhatsapp) {
         btnUrgencyWhatsapp.href = `https://wa.me/${cleanPhone}?text=${urgencyMsg}`;
@@ -662,14 +671,13 @@ const MATERIAS_CONFIG = [
       return;
     }
 
-    // 2. Caso Directo (Ley 18.290)
     if (currentMateria.isDirect) {
       directContainer.classList.remove('hidden');
+      meetsRequirement = true;
       confirmedRequirementText = currentMateria.requirementConfirmedText;
       return;
     }
 
-    // 3. Caso VIF
     if (currentMateria.isVif) {
       questionContainer.classList.remove('hidden');
       questionText.textContent = currentMateria.question;
@@ -678,80 +686,81 @@ const MATERIAS_CONFIG = [
       return;
     }
 
-    // 4. Casos Regulares con Pregunta
     questionContainer.classList.remove('hidden');
-    questionText.textContent = currentMateria.question || '¿Cumples con los antecedentes requeridos?';
+    questionText.textContent = currentMateria.question || '¿Cuenta con los antecedentes requeridos?';
     labelAnswerYes.textContent = currentMateria.yesLabel || 'Sí, cumplo / lo tengo';
     labelAnswerNo.textContent = currentMateria.noLabel || 'Aún no / No estoy seguro';
   }
 
-  // Cuando el usuario responde SÍ: avanza DIRECTO al Paso 3 (sin clics extras)
   btnAnswerYes?.addEventListener('click', () => {
     if (!currentMateria) return;
 
     if (currentMateria.isVif) {
-      // En VIF, si hay riesgo físico inmediato: mostrar alerta de seguridad
       guidanceCard.classList.add('hidden');
       vifEmergencyCard.classList.remove('hidden');
       vifEmergencyText.textContent = currentMateria.emergencyText || '';
       return;
     }
 
-    // Caso ordinario Sí: avanza DIRECTAMENTE a la etapa 3
+    meetsRequirement = true;
     confirmedRequirementText = currentMateria.requirementConfirmedText;
     goToStep3();
   });
 
-  // Cuando el usuario responde NO: muestra tarjeta de orientación
   btnAnswerNo?.addEventListener('click', () => {
     if (!currentMateria) return;
 
     if (currentMateria.isVif) {
-      // En VIF, si NO hay riesgo físico inmediato: está a salvo para patrocinio judicial
       vifEmergencyCard.classList.add('hidden');
+      meetsRequirement = true;
       confirmedRequirementText = currentMateria.requirementConfirmedText;
       goToStep3();
       return;
     }
 
-    // Caso ordinario No: NO enviar a WhatsApp, mostrar orientación legal
+    // Mostrar recomendaciones legales y permitir derivar igualmente a WhatsApp
     questionContainer.classList.add('hidden');
     vifEmergencyCard.classList.add('hidden');
-    understoodMessage.classList.add('hidden');
     guidanceCard.classList.remove('hidden');
     guidanceText.textContent = currentMateria.guidanceText || '';
   });
 
-  // Acciones de la Tarjeta de Orientación
+  btnGuidanceWhatsapp?.addEventListener('click', () => {
+    if (!currentMateria) return;
+    meetsRequirement = false;
+    confirmedRequirementText =
+      currentMateria.requirementPendingText ||
+      'Aún no cumple / en duda respecto del requisito previo (solicita orientación inicial).';
+    goToStep3();
+  });
+
   btnGuidanceReset?.addEventListener('click', () => {
     causeSelect.value = '';
     hideAllPaso2Panels();
   });
 
-  btnGuidanceUnderstood?.addEventListener('click', () => {
-    understoodMessage.classList.remove('hidden');
-  });
-
-  // Botón cuando la persona con VIF ya está a salvo
   btnVifSafe?.addEventListener('click', () => {
     vifEmergencyCard.classList.add('hidden');
+    meetsRequirement = true;
     confirmedRequirementText = currentMateria.requirementConfirmedText;
     goToStep3();
   });
 
-  // Botón de caso directo a Paso 3
   btnDirectAdvance?.addEventListener('click', () => {
+    meetsRequirement = true;
     goToStep3();
   });
 
   function goToStep3() {
     if (!currentMateria) return;
     if (summaryCauseName) summaryCauseName.textContent = currentMateria.name;
+    if (summaryRequirementLabel) {
+      summaryRequirementLabel.textContent = meetsRequirement ? 'Requisito confirmado:' : 'Estado de requisitos:';
+    }
     if (summaryRequirement) summaryRequirement.textContent = confirmedRequirementText || 'Requisito legal comprobado';
     setStep(3);
   }
 
-  // Event Listeners: Paso 1
   document.querySelectorAll('.area-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const area = btn.getAttribute('data-area-choice');
@@ -762,13 +771,11 @@ const MATERIAS_CONFIG = [
     });
   });
 
-  // Event Listener: Cambio de Materia en Paso 2
   causeSelect?.addEventListener('change', (e) => {
     const val = e.target.value;
     handleCauseChange(val);
   });
 
-  // Navegación Atrás
   btnBackToStep1?.addEventListener('click', () => {
     setStep(1);
   });
@@ -777,7 +784,6 @@ const MATERIAS_CONFIG = [
     setStep(2);
   });
 
-  // Envío del Formulario (Paso 3 -> WhatsApp)
   contactForm?.addEventListener('submit', (e) => {
     e.preventDefault();
 
@@ -791,15 +797,34 @@ const MATERIAS_CONFIG = [
     const areaTitle = currentMateria?.area === 'penal' ? 'DERECHO PENAL' : 'DERECHO DE FAMILIA';
     const cleanPhone = OFFICIAL_PHONE.replace(/[^0-9]/g, '');
 
+    if (typeof window.rgTrackEvent === 'function') {
+      window.rgTrackEvent('evaluator_submit', {
+        area: currentMateria?.area || '',
+        materia: currentMateria?.id || '',
+        commune: commune,
+        preference: preference,
+        meets_requirement: meetsRequirement,
+      });
+    }
+
+    const statusLine = meetsRequirement
+      ? 'Cumple requisitos previos'
+      : 'Aún no cumple / en duda (requiere orientación previa)';
+
+    const closingLine = meetsRequirement
+      ? 'Estimado abogado Ricardo Guzmán, verifiqué los requisitos previos de mi caso y solicito coordinar una reunión para revisarlo.'
+      : 'Estimado abogado Ricardo Guzmán, revisé las recomendaciones previas en el sitio web y deseo recibir orientación sobre los pasos a seguir en mi caso.';
+
     const lines = [
       `*CONSULTA PROFESIONAL · ${areaTitle}*`,
       `*Materia:* ${currentMateria?.name}`,
-      `*Cliente:* ${name}`,
+      `*Estado de requisitos:* ${statusLine}`,
+      `*Detalle:* ${confirmedRequirementText}`,
+      `*Consultante:* ${name}`,
       `*Comuna:* ${commune} (${preference})`,
-      `*Requisito validado:* ${confirmedRequirementText}`,
       `*Resumen preliminar:* ${details && details.length > 0 ? details : 'Sin detalles adicionales especificados.'}`,
       `---`,
-      `Estimado abogado Ricardo Guzmán, he verificado los requisitos legales de mi causa y solicito evaluar mi representación.`,
+      closingLine,
     ];
 
     const message = lines.join('\n');
@@ -808,11 +833,11 @@ const MATERIAS_CONFIG = [
     window.open(waUrl, '_blank');
   });
 
-  // ==================== AUTO-PRESELECCIÓN POR PARÁMETROS URL ====================
   window.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(window.location.search);
     const areaParam = params.get('area');
-    const materiaParam = params.get('materia');
+    const rawMateriaParam = params.get('materia');
+    const materiaParam = rawMateriaParam ? (MATERIA_ALIASES[rawMateriaParam] || rawMateriaParam) : null;
 
     if (areaParam === 'penal' || areaParam === 'familia') {
       loadCausesForArea(areaParam);
