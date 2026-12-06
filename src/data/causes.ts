@@ -12,7 +12,7 @@ export interface LegalCause {
 
 export const OFFICIAL_PHONE = '+56998507506';
 export const OFFICIAL_PHONE_DISPLAY = '+56 9 9850 7506';
-export const OFFICIAL_EMAIL = 'abogadoguzmandiaz@gmail.com';
+export const OFFICIAL_EMAIL = 'contacto@ricardoguzman.cl';
 export const OFFICIAL_DOMAIN = 'ricardoguzman.cl';
 
 export const COMMUNES = [
