@@ -4,26 +4,45 @@ import Footer from '../components/Footer.astro';
 import { OFFICIAL_EMAIL, OFFICIAL_PHONE } from '../data/causes';
 import '../styles/global.css';
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
 export interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
   canonicalUrl?: string;
   schemaType?: 'Attorney' | 'LegalService';
+  serviceType?: string;
+  noIndex?: boolean;
+  faqItems?: FaqItem[];
+  breadcrumbs?: BreadcrumbItem[];
 }
 
 const {
-  title = 'Ricardo Guzmán · Abogado | Derecho de Familia y Penal',
-  description = 'Representación judicial en Derecho de Familia y Defensa Penal. Atención presencial en Santiago y Viña del Mar, y por videollamada en todo Chile.',
+  title = 'Ricardo Guzmán Díaz · Abogado de Familia y Penal | Santiago y Viña del Mar',
+  description = 'Ricardo Guzmán Díaz, abogado en Derecho de Familia y Defensa Penal. Atención presencial en Santiago y Viña del Mar, y por videollamada en todo Chile.',
   ogImage = '/images/og-image.png',
   canonicalUrl,
   schemaType = 'Attorney',
+  serviceType,
+  noIndex = false,
+  faqItems = [],
+  breadcrumbs = [],
 } = Astro.props;
 
 const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-const siteUrl =
+const siteUrl = (
   import.meta.env.PUBLIC_SITE_URL ||
-  (vercelHost ? `https://${vercelHost}` : 'https://ricardoguzman.cl');
+  (vercelHost ? `https://${vercelHost}` : 'https://ricardoguzman.cl')
+).replace(/\/$/, '');
 
 const resolvedCanonical = canonicalUrl || new URL(Astro.url.pathname, siteUrl).href;
 const absoluteOgImage = new URL(ogImage, siteUrl).href;
@@ -31,11 +50,13 @@ const absoluteOgImage = new URL(ogImage, siteUrl).href;
 const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '';
 const metaPixelId = import.meta.env.PUBLIC_META_PIXEL_ID || '';
 
-// JSON-LD Schema
-const schemaData = {
-  '@context': 'https://schema.org',
-  '@type': schemaType,
+// Entidad principal del abogado (JSON-LD @graph)
+const attorneySchema = {
+  '@type': 'Attorney',
+  '@id': `${siteUrl}/#attorney`,
   name: 'Ricardo Guzmán Díaz · Abogado',
+  alternateName: ['Ricardo Guzmán', 'Ricardo Guzmán Díaz', 'Abogado Ricardo Guzmán', 'Abogado Guzmán Díaz'],
+  jobTitle: 'Abogado',
   url: siteUrl,
   logo: `${siteUrl}/images/logo-rg-claro.svg`,
   image: absoluteOgImage,
@@ -80,6 +101,54 @@ const schemaData = {
     'Querellas Penales',
   ],
 };
+
+const graph: Record<string, unknown>[] = [attorneySchema];
+
+if (schemaType === 'LegalService' && serviceType) {
+  graph.push({
+    '@type': 'LegalService',
+    '@id': `${resolvedCanonical}#service`,
+    name: `${serviceType} · Ricardo Guzmán Díaz`,
+    serviceType: serviceType,
+    description: description,
+    url: resolvedCanonical,
+    telephone: OFFICIAL_PHONE,
+    email: OFFICIAL_EMAIL,
+    provider: { '@id': `${siteUrl}/#attorney` },
+    areaServed: attorneySchema.areaServed,
+  });
+}
+
+if (faqItems.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  });
+}
+
+if (breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: new URL(crumb.url, siteUrl).href,
+    })),
+  });
+}
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
+};
 ---
 
 <!doctype html>
@@ -87,13 +156,27 @@ const schemaData = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4A121A" />
+
+    <!-- Favicons & App Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={resolvedCanonical} />
-    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap-index.xml" />
+
+    <!-- Google Fonts con preconnect para rendimiento óptimo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
+
+    {!noIndex && <link rel="canonical" href={resolvedCanonical} />}
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noIndex ? 'noindex, nofollow' : 'index, follow'} />
     <meta name="author" content="Ricardo Guzmán Díaz · Abogado" />
     <meta name="geo.region" content="CL-RM, CL-VS" />
     <meta name="geo.placename" content="Santiago, Viña del Mar" />
@@ -115,7 +198,7 @@ const schemaData = {
     <meta name="twitter:image" content={absoluteOgImage} />
 
     <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     {/* Google Analytics 4 (se activa automáticamente al definir PUBLIC_GA_MEASUREMENT_ID) */}
     {gaMeasurementId && (

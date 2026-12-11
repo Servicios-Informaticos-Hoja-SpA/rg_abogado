@@ -6,8 +6,8 @@ import { OFFICIAL_EMAIL } from '../data/causes';
 ---
 
 <BaseLayout
-  title="Ricardo Guzmán · Abogado | Derecho de Familia y Penal"
-  description="Representación judicial en Derecho de Familia y Defensa Penal. Atención presencial en Santiago y Viña del Mar, y por videollamada en todo Chile."
+  title="Ricardo Guzmán Díaz · Abogado de Familia y Penal | Santiago y Viña del Mar"
+  description="Ricardo Guzmán Díaz, abogado en Derecho de Familia y Defensa Penal. Atención presencial en Santiago y Viña del Mar, y por videollamada en todo Chile. Pensión de alimentos, tuición, divorcio y defensa penal."
 >
   <!-- ==================== HERO SECTION EDITORIAL ==================== -->
   <section class="relative bg-burdeo-900 text-crema overflow-hidden border-b border-almendra-light/30">
@@ -305,14 +305,24 @@ import { OFFICIAL_EMAIL } from '../data/causes';
             </p>
           </div>
 
-          <div class="pt-4 flex flex-wrap items-center gap-6 text-xs font-mono text-burdeo">
+          <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-mono text-burdeo">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-burdeo"></span>
               <span>Habilitado por la Excelentísima Corte Suprema</span>
             </div>
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-burdeo"></span>
-              <span>{OFFICIAL_EMAIL}</span>
+              <a href={`mailto:${OFFICIAL_EMAIL}`} class="hover:underline underline-offset-4">{OFFICIAL_EMAIL}</a>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-burdeo"></span>
+              <a href="https://instagram.com/ricardoguzman.abogado" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">
+                Instagram
+              </a>
+              <span class="text-burdeo/40">·</span>
+              <a href="https://www.facebook.com/profile.php?id=61597386355291" target="_blank" rel="noopener noreferrer" class="hover:underline underline-offset-4">
+                Facebook
+              </a>
             </div>
           </div>
         </div>

@@ -4,8 +4,12 @@ import CaseEvaluator from '../components/CaseEvaluator.astro';
 ---
 
 <BaseLayout
-  title="Revisemos su Caso | Ricardo Guzmán · Abogado"
-  description="Verifique si su caso de Derecho de Familia o Derecho Penal cumple con los requisitos legales para iniciar acciones y coordine su atención."
+  title="Revisar mi Caso | Abogado Ricardo Guzmán Díaz · Familia y Penal"
+  description="Verifique si su caso de Derecho de Familia o Derecho Penal cumple con los requisitos legales previos para iniciar acciones y coordine su atención."
+  breadcrumbs={[
+    { name: 'Inicio', url: '/' },
+    { name: 'Revisar mi Caso', url: '/evaluar/' },
+  ]}
 >
   <section class="py-12 sm:py-16 lg:py-20 bg-crema-100">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
