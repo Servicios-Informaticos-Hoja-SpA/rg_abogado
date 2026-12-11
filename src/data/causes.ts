@@ -209,25 +209,33 @@ export function buildUrgencyWhatsAppLink(details?: {
 }): string {
   const lines = [
     `*ATENCIÓN PENAL PRIORITARIA · CONTROL DE DETENCIÓN*`,
-    `Solicito asistencia jurídica para una persona detenida que pasará a control de detención.`,
-    details?.detaineeName ? `*Detenido(a):* ${details.detaineeName}` : `*Detenido(a):* A especificar`,
-    details?.place ? `*Lugar (Comisaría/Juzgado):* ${details.place}` : `*Lugar (Comisaría/Juzgado):* A indicar`,
-    details?.commune ? `*Comuna:* ${details.commune}` : `*Comuna:* Santiago / Viña del Mar / A indicar`,
+    `Hola abogado Ricardo Guzmán, solicito asistencia prioritaria por una persona detenida que pasará a control de detención:`,
+    details?.detaineeName ? `- *Nombre del detenido(a):* ${details.detaineeName}` : `- *Nombre del detenido(a):* `,
+    `- *RUT:* `,
+    details?.place ? `- *Comisaría / Unidad policial:* ${details.place}` : `- *Comisaría / Unidad policial:* `,
+    details?.commune ? `- *Juzgado de Garantía / Comuna:* ${details.commune}` : `- *Juzgado de Garantía / Comuna:* `,
   ];
   const cleanPhone = OFFICIAL_PHONE.replace(/[^0-9]/g, '');
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
 
+export type WhatsAppPageContext =
+  | 'familia'
+  | 'penal'
+  | 'inicio'
+  | 'evaluar'
+  | 'general';
+
 /**
- * Construye enlace directo a WhatsApp con plantilla estructurada según área de origen.
+ * Construye enlace directo a WhatsApp con plantilla estructurada según la página y el contexto.
  */
-export function buildDirectAreaWhatsAppLink(area: 'familia' | 'penal' | 'general'): string {
+export function buildDirectAreaWhatsAppLink(context: WhatsAppPageContext): string {
   const cleanPhone = OFFICIAL_PHONE.replace(/[^0-9]/g, '');
 
-  const templates: Record<'familia' | 'penal' | 'general', string[]> = {
+  const templates: Record<WhatsAppPageContext, string[]> = {
     familia: [
       '*CONSULTA DIRECTA · DERECHO DE FAMILIA*',
-      'Hola abogado Ricardo Guzmán, revisé la información en su sitio web y necesito orientación en un caso de familia:',
+      'Hola abogado Ricardo Guzmán, revisé la sección de Derecho de Familia en ricardoguzman.cl y necesito orientación:',
       '- *Nombre:* ',
       '- *Comuna:* ',
       '- *Materia (alimentos / visitas / tuición / divorcio):* ',
@@ -235,20 +243,35 @@ export function buildDirectAreaWhatsAppLink(area: 'familia' | 'penal' | 'general
     ],
     penal: [
       '*CONSULTA DIRECTA · DERECHO PENAL*',
-      'Hola abogado Ricardo Guzmán, revisé la información en su sitio web y necesito orientación en una causa penal:',
+      'Hola abogado Ricardo Guzmán, revisé la sección de Derecho Penal en ricardoguzman.cl y necesito orientación:',
       '- *Nombre:* ',
       '- *Comuna:* ',
-      '- *Situación (citación / formalización / querella / otro):* ',
+      '- *Situación (citación / formalización / querella / tránsito):* ',
       '- *Fecha próxima audiencia (si existe):* ',
+    ],
+    inicio: [
+      '*CONSULTA · PORTADA WEB*',
+      'Hola abogado Ricardo Guzmán, le escribo desde ricardoguzman.cl para realizar una consulta:',
+      '- *Nombre:* ',
+      '- *Comuna:* ',
+      '- *Área (Derecho de Familia / Derecho Penal):* ',
+      '- *Breve resumen:* ',
+    ],
+    evaluar: [
+      '*CONSULTA · EVALUADOR WEB*',
+      'Hola abogado Ricardo Guzmán, estaba revisando los requisitos de mi caso en ricardoguzman.cl/evaluar y prefiero consultar por aquí:',
+      '- *Nombre:* ',
+      '- *Comuna:* ',
+      '- *Área (Familia / Penal) y situación:* ',
     ],
     general: [
       '*CONSULTA PROFESIONAL*',
-      'Hola abogado Ricardo Guzmán, le escribo desde su sitio web para realizar una consulta:',
+      'Hola abogado Ricardo Guzmán, le escribo desde ricardoguzman.cl para realizar una consulta:',
       '- *Nombre:* ',
       '- *Comuna:* ',
-      '- *Área (Familia / Penal):* ',
+      '- *Área (Derecho de Familia / Derecho Penal):* ',
     ],
   };
 
-  return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(templates[area].join('\n'))}`;
+  return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(templates[context].join('\n'))}`;
 }

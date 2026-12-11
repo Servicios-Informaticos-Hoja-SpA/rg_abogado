@@ -284,7 +284,10 @@ const structuredData = {
           if (!anchor) return;
           const href = anchor.getAttribute('href') || '';
           if (href.startsWith('https://wa.me/')) {
-            window.rgTrackEvent('click_whatsapp', { destination: 'whatsapp' });
+            window.rgTrackEvent('click_whatsapp', {
+              destination: 'whatsapp',
+              wa_context: anchor.getAttribute('data-wa-context') || 'whatsapp',
+            });
           } else if (href.startsWith('tel:')) {
             window.rgTrackEvent('click_call', { destination: 'phone' });
           }

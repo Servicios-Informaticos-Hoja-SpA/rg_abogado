@@ -288,6 +288,7 @@ const MATERIAS_CONFIG = [
             href="#"
             target="_blank"
             rel="noopener noreferrer"
+            data-wa-context="evaluador_control_detencion"
             class="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-crema hover:bg-almendra text-burdeo-900 font-bold text-xs uppercase tracking-wider transition-colors"
           >
             <span>WhatsApp prioritario</span>
@@ -663,7 +664,14 @@ const MATERIAS_CONFIG = [
       urgencyContainer.classList.remove('hidden');
       const cleanPhone = OFFICIAL_PHONE.replace(/[^0-9]/g, '');
       const urgencyMsg = encodeURIComponent(
-        '*ATENCIÓN PENAL PRIORITARIA · CONTROL DE DETENCIÓN*\nSolicito asistencia jurídica para una persona detenida que pasará a control de detención.\nComuna / Juzgado: A indicar'
+        [
+          '*ATENCIÓN PENAL PRIORITARIA · CONTROL DE DETENCIÓN*',
+          'Hola abogado Ricardo Guzmán, revisé el evaluador en ricardoguzman.cl y solicito asistencia prioritaria por una persona detenida:',
+          '- *Nombre del detenido(a):* ',
+          '- *RUT:* ',
+          '- *Comisaría / Unidad policial:* ',
+          '- *Juzgado de Garantía / Comuna:* ',
+        ].join('\n')
       );
       if (btnUrgencyWhatsapp) {
         btnUrgencyWhatsapp.href = `https://wa.me/${cleanPhone}?text=${urgencyMsg}`;

@@ -1,7 +1,29 @@
 ---
-import { OFFICIAL_EMAIL, OFFICIAL_PHONE, OFFICIAL_PHONE_DISPLAY, buildDirectAreaWhatsAppLink } from '../data/causes';
+import {
+  OFFICIAL_EMAIL,
+  OFFICIAL_PHONE,
+  OFFICIAL_PHONE_DISPLAY,
+  buildDirectAreaWhatsAppLink,
+  type WhatsAppPageContext,
+} from '../data/causes';
 
-const directWhatsAppUrl = buildDirectAreaWhatsAppLink('general');
+const path = Astro.url.pathname;
+const footerContext: WhatsAppPageContext = path.startsWith('/familia')
+  ? 'familia'
+  : path.startsWith('/penal')
+    ? 'penal'
+    : path.startsWith('/evaluar')
+      ? 'evaluar'
+      : path === '/'
+        ? 'inicio'
+        : 'general';
+
+const directWhatsAppUrl = buildDirectAreaWhatsAppLink(footerContext);
+const footerEvalHref = path.startsWith('/familia')
+  ? '/evaluar?area=familia'
+  : path.startsWith('/penal')
+    ? '/evaluar?area=penal'
+    : '/evaluar';
 ---
 
 <footer class="bg-burdeo-900 text-crema border-t border-almendra/30">
@@ -104,6 +126,7 @@ const directWhatsAppUrl = buildDirectAreaWhatsAppLink('general');
                 href={directWhatsAppUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-wa-context={`footer_${footerContext}`}
                 class="text-crema hover:text-almendra transition-colors font-mono font-medium text-sm inline-flex items-center gap-1.5"
               >
                 <span>{OFFICIAL_PHONE_DISPLAY}</span>
@@ -119,7 +142,7 @@ const directWhatsAppUrl = buildDirectAreaWhatsAppLink('general');
           </div>
           <div class="pt-1">
             <a 
-              href="/evaluar" 
+              href={footerEvalHref} 
               class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-almendra hover:text-crema transition-colors font-medium"
             >
               <span>Revisar mi caso</span>
